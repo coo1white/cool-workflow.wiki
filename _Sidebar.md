@@ -1,0 +1,17 @@
+# Cool Workflow
+
+- [[Home]]
+- [[Origin Story]]
+- [[Architecture Principles]]
+- [[Runtime Contract]]
+- [[CLI and MCP Surface]]
+- [[Workflow Apps]]
+- [[Multi-Agent Topologies]]
+- [[Distribution Strategy]]
+- [[Roadmap]]
+
+## Project
+
+- [Repository](https://github.com/coo1white/cool-workflow)
+- [README](https://github.com/coo1white/cool-workflow#readme)
+- [Docs Directory](https://github.com/coo1white/cool-workflow/tree/main/plugins/cool-workflow/docs)
