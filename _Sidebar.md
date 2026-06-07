@@ -1,5 +1,6 @@
 # Cool Workflow
 
+- [[Project Index]]
 - [[Home]]
 - [[Origin Story]]
 - [[Architecture Principles]]
