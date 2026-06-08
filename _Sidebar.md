@@ -18,6 +18,7 @@
 - [[Team Collaboration]]
 - [[Release Tooling]]
 - [[Real Execution Backends]]
+- [[Apple Foundation Models Backend PoC]]
 - [[Node Snapshot Diff Replay]]
 - [[Contract Migration Tooling]]
 - [[Control-Plane Scheduling]]
