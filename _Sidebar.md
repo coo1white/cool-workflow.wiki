@@ -3,6 +3,7 @@
 - [[Project Index]]
 - [[Home]]
 - [[Origin Story]]
+- [[The Car Metaphor]]
 - [[Architecture Principles]]
 - [[Runtime Contract]]
 - [[CLI and MCP Surface]]
