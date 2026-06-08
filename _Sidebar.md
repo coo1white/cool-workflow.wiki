@@ -12,6 +12,10 @@
 - [[CLI MCP Parity]]
 - [[Run Registry Control Plane]]
 - [[Execution Backends]]
+- [[Web Desktop Workbench]]
+- [[Observability Cost Accounting]]
+- [[Team Collaboration]]
+- [[Release Tooling]]
 - [[Roadmap]]
 
 ## Project
