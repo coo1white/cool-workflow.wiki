@@ -4,6 +4,11 @@
 
 The CLI (`node scripts/cw.js ...`, `dist/cli.js`) serves human speed: terse, scannable text with meaningful exit codes. The MCP server (`cw_*` JSON-RPC tools) serves machine context: complete, stable, structured JSON. Before v0.1.27 these were two hand-maintained lists that could drift. Now they are two policies over one mechanism.
 
+> **This page vs [[CLI and MCP Surface]].** [[CLI and MCP Surface]] is the
+> *catalog* of what each surface offers and how to use it. This page is the
+> *guarantee* that the two never diverge: the registry mechanism and the
+> fail-closed parity gate behind it.
+
 The design mantra for this layer:
 
 ```text

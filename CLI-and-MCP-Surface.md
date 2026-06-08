@@ -6,6 +6,12 @@ The CLI is the lowest common denominator: every serious coding agent can run
 shell commands. MCP is the cross-app integration surface for hosts that support
 tools and resources.
 
+> **This page vs [[CLI MCP Parity]].** This page is the *catalog* — how to USE
+> the two surfaces (which commands and `cw_*` tools exist, and the flow they
+> drive). [[CLI MCP Parity]] is the *guarantee* — the mechanism (the capability
+> registry) and the fail-closed gate that keeps the two surfaces from ever
+> drifting apart.
+
 ## CLI Quick Start
 
 ```bash
