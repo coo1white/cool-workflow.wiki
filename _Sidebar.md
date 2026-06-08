@@ -9,6 +9,8 @@
 - [[Workflow Apps]]
 - [[Multi-Agent Topologies]]
 - [[Distribution Strategy]]
+- [[CLI MCP Parity]]
+- [[Run Registry Control Plane]]
 - [[Execution Backends]]
 - [[Roadmap]]
 
