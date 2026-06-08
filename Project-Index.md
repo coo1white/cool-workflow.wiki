@@ -1,16 +1,21 @@
 # Cool Workflow Project Index
 
-Generated from the current repository code on 2026-06-07 by `npm run sync:project-index`.
+Generated from the repository code by `npm run sync:project-index`; snapshot last
+reconciled on 2026-06-08.
 
 ## Snapshot
 
 - Package: `cool-workflow`
-- Version: `0.1.20`
-- Source modules: `29`
+- Version: `0.1.29`
+- Source modules: `38`
 - Workflow apps: `6`
-- Docs: `26`
-- Smoke tests: `19`
+- Docs: `34`
+- Smoke tests: `29`
+- Releases: `30`
 - Repository: https://github.com/coo1white/cool-workflow
+
+> Note: the per-module listing below the snapshot may lag the live tree. Run
+> `npm run sync:project-index` in the repo for the authoritative module list.
 
 ## Architecture
 

@@ -1,7 +1,6 @@
 # Roadmap
 
-This roadmap is organized from the local project notes and reconciled with the
-current v0.1.19 code surface.
+Reconciled with the current **v0.1.29** code surface on 2026-06-08.
 
 ## Completed Foundation
 
@@ -26,28 +25,49 @@ current v0.1.19 code surface.
 
 ## First-Class Multi-Agent Runtime
 
-- Multi-Agent Runtime Core
-- Coordinator / Blackboard
-- Multi-Agent Topologies
-- Multi-Agent CLI + MCP Surface
-- Multi-Agent Operator UX
-- Multi-Agent Trust / Policy / Audit
+- Multi-Agent Runtime Core (v0.1.17)
+- Coordinator / Blackboard (v0.1.18)
+- Multi-Agent Topologies (v0.1.19)
+- Multi-Agent CLI + MCP Surface (v0.1.20)
+- Multi-Agent Operator UX (v0.1.21)
+- Multi-Agent Trust / Policy / Audit (v0.1.22)
+- Multi-Agent Eval & Replay Harness (v0.1.23)
+
+## Hardening, Scale & Explainability
+
+- Robustness Hardening (v0.1.24)
+- State Explosion Management — derived summaries, compact graph views (v0.1.25)
+- Evidence Adoption Reasoning Chain — *why* adopted, fail-closed (v0.1.26)
+
+## Platform & Control Plane
+
+- CLI ↔ MCP Parity — one capability registry, both surfaces, fail-closed (v0.1.27)
+- Run Registry / Control Plane — cross-repo search, resume, queue, archive,
+  history, failed-run rerun (v0.1.28)
+- Execution Backends — pluggable `node`/`bun`/`shell`/`container`/`remote`/`ci`
+  driver layer, identical evidence envelopes, fail-closed attestation (v0.1.29)
+- Cross-vendor distribution: single source-of-truth manifest generator with a
+  fail-closed drift gate (Claude/Codex/…)
 
 ## Open Follow-Ups
 
-- richer graph inspection
-- node snapshot, diff, and replay
-- pluggable runner policies
-- contract migration tooling
-- more detailed persisted failure node payloads
-- multi-agent eval and replay harness
+- Real container/remote/ci backend integrations beyond the contract-conformant
+  delegating drivers
+- Richer graph inspection; node snapshot, diff, and replay
+- Contract migration tooling
+- Deeper persisted failure-node payloads
+- Control-plane scheduling/queue policies on top of the Run Registry
 
 ## Known Boundary
 
-Sandbox policy enforcement remains split by design:
+Sandbox policy enforcement remains split by design, now made explicit per
+execution backend:
 
-- CW validates, records, and reports policy.
-- The agent host enforces OS/process/network/environment controls.
+- CW validates, records, and reports policy; each backend declares per-dimension
+  `enforce` / `attest` / `unsupported` and **fails closed** when a required
+  dimension cannot be honored.
+- The agent host (or the delegated container/remote/ci runner) enforces
+  OS/process/network/environment controls.
 
-This boundary should stay explicit in docs, manifests, worker prompts, and
-operator summaries.
+This boundary should stay explicit in docs, manifests, worker prompts, operator
+summaries, and backend attestations.

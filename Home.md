@@ -55,6 +55,21 @@ records.
   and lifecycle state.
 - Multi-Agent Topologies for official `map-reduce`, `debate`, and
   `judge-panel` recipes.
+- Multi-Agent trust / policy / audit, operator UX, and a deterministic
+  eval / replay harness with regression gates.
+- State Explosion Management: derived, fingerprinted summaries and compact
+  graph views for large runs.
+- Evidence Adoption Reasoning Chain: records *why* a result was adopted or
+  rejected (basis, authority, rationale, counterfactual), fail-closed.
+- CLI ↔ MCP Parity: one capability registry as the single source of truth for
+  both surfaces, enforced fail-closed.
+- Run Registry / Control Plane: cross-repo search, resume, queue, archive,
+  history, and failed-run rerun over a rebuildable, fingerprinted index.
+- Execution Backends: a pluggable driver layer (`node`/`bun`/`shell`/
+  `container`/`remote`/`ci`) with identical evidence envelopes and fail-closed
+  sandbox attestation.
+- Cross-vendor distribution: one source-of-truth manifest generates every
+  vendor plugin manifest (Claude/Codex/…) with a fail-closed drift gate.
 - Release and migration discipline with fixture compatibility, version sync,
   and dry-run release checks.
 
@@ -74,5 +89,6 @@ This wiki was organized from local Obsidian notes under:
 /Users/lukebai/Documents/Nick/Cool Workflow/
 ```
 
-It was reconciled with the current repository docs and v0.1.19 code surface on
-2026-06-07.
+It was first organized on 2026-06-07 and last reconciled with the current
+repository docs and the v0.1.29 code surface on 2026-06-08
+(38 source modules · 34 docs · 29 smoke tests · 6 workflow apps · 30 releases).
