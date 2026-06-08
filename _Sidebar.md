@@ -16,6 +16,10 @@
 - [[Observability Cost Accounting]]
 - [[Team Collaboration]]
 - [[Release Tooling]]
+- [[Real Execution Backends]]
+- [[Node Snapshot Diff Replay]]
+- [[Contract Migration Tooling]]
+- [[Control-Plane Scheduling]]
 - [[Roadmap]]
 
 ## Project
