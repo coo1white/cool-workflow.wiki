@@ -1,6 +1,6 @@
 # Roadmap
 
-Reconciled with the current **v0.1.29** code surface on 2026-06-08.
+Reconciled with the current **v0.1.53** code surface on 2026-06-10.
 
 ## Completed Foundation
 
@@ -48,6 +48,17 @@ Reconciled with the current **v0.1.29** code surface on 2026-06-08.
   driver layer, identical evidence envelopes, fail-closed attestation (v0.1.29)
 - Cross-vendor distribution: single source-of-truth manifest generator with a
   fail-closed drift gate (Claude/Codex/…)
+
+## Agent-Driven Self-Evolution (v0.1.53) 🆕
+
+- **Capability Registry**: `registerCapabilityHandler({ descriptor, run })` —
+  new tools auto-register across CLI + MCP + Workbench. 182 built-in + dynamic
+  dispatch fallback in all 27 CLI switch defaults and the MCP `callTool`.
+- **Topology Registry**: `registerTopology(definition)` — custom topologies with
+  open `string` ids and data-driven `role.count` expansion. `materializedRoles()`
+  no longer hardcodes mapper/judge switch logic.
+- BSD discipline: mechanism (Map / pipe) separate from policy (entries).
+  Fail-closed on unknown ids.
 
 ## Open Follow-Ups
 

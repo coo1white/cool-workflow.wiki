@@ -81,7 +81,40 @@ v0.1.27 closed the historical gaps. It added MCP peers `cw_init`, `cw_next`, `cw
 
 Parity is the seam that lets the rest of the system stay surface-agnostic. Because both front doors render one declared registry, every later layer can be added once and reach both. The v0.1.28 [[Run Registry Control Plane]] added 13 control-plane capabilities declared once in the capability registry and validated by this same fail-closed gate, so each `cw <cmd> --json` is schema-identical to its `cw_<tool>`. The v0.1.29 [[Execution Backends]] layer is inspected via `backend list|show|probe` and selected by `--backend` (parallel to `--sandbox`), with a result/evidence envelope that is schema-identical across backends — so the parity surface is unchanged regardless of which backend executed a run. In CW, parity is not a convention; it is a derived, declared, and enforced property of the build. It is not done until it is documented and tested.
 
+## What v0.1.53 Added: Dynamic Capability Dispatch
+
+v0.1.53 extends the parity architecture with a thin Map-based dispatch pipe
+(`src/capability-dispatcher.ts`). The `CapabilityHandler` interface carries
+`descriptor` (the same `CapabilityDescriptor` from the registry) plus a
+`run(args, ctx)` function.
+
+**Mechanism:** `dispatchCapability(id, args, ctx)` routes to the registered
+handler. `resolveCliPath(["gc", "plan"])` maps CLI tokens to a capability id.
+`resolveMcpTool("cw_gc_plan")` maps an MCP tool name to a capability id.
+
+**Policy:** which handlers exist is declared via `registerCapabilityHandler()`
+at module load time. The built-in 182 capabilities continue through their
+existing hardcoded switch cases. Dynamic dispatch is a **fallback** — it
+activates when a command/tool is not found in the legacy switches.
+
+This means an agent can add a new capability with ONE call:
+
+```typescript
+registerCapabilityHandler({
+  descriptor: { capability: "my.tool", surface: "both", /* ... */ },
+  run: async (args, ctx) => ctx.runner.listWorkflows()
+});
+```
+
+And it auto-works on CLI (`cw my tool --json`) and MCP (`cw_my_tool`) without
+editing `cli.ts`, `mcp-server.ts`, or `orchestrator.ts`. The parity gate still
+checks the declared registry — a handler without a registered descriptor fails
+closed.
+
 ## See Also
+
+- [[Capability and Topology Registry]]
+- [[Home]]
 
 - [[Home]]
 - [[Architecture Principles]]

@@ -9,6 +9,7 @@
 - [[CLI and MCP Surface]]
 - [[Workflow Apps]]
 - [[Multi-Agent Topologies]]
+- [[Capability and Topology Registry]]
 - [[Distribution Strategy]]
 - [[CLI MCP Parity]]
 - [[Run Registry Control Plane]]

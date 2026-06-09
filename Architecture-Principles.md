@@ -101,3 +101,26 @@ only verified state becomes committed state
 
 Unverified outputs remain candidates, results, or explicit checkpoints. They do
 not become committed state by accident.
+
+## 6. Mechanism Separate From Policy (v0.1.53)
+
+The capability registry is a thin Map — mechanism. Which capabilities exist
+and what they do is declared separately — policy. The dispatcher is a pipe
+with no knowledge of business logic:
+
+```text
+Map<string, CapabilityHandler>  ← mechanism
+  registerCapabilityHandler()   ← policy (declared at import time)
+  dispatchCapability()          ← mechanism (routes id -> handler.run())
+```
+
+Same for topologies:
+
+```text
+Map<string, TopologyDefinition> ← mechanism
+  OFFICIAL_TOPOLOGIES           ← built-in policy
+  registerTopology()            ← user-registered policy
+```
+
+New capabilities auto-work across all three surfaces (CLI, MCP, Workbench)
+because the mechanism is uniform. Fail-closed on unknown ids.

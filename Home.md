@@ -21,6 +21,7 @@ TypeScript output.
 - [[CLI and MCP Surface]]
 - [[Workflow Apps]]
 - [[Multi-Agent Topologies]]
+- [[Capability and Topology Registry]]
 - [[Distribution Strategy]]
 - [[CLI MCP Parity]]
 - [[Run Registry Control Plane]]
@@ -64,7 +65,7 @@ records.
 - Multi-Agent Runtime Core for runs, roles, groups, memberships, fanout, fanin,
   and lifecycle state.
 - Multi-Agent Topologies for official `map-reduce`, `debate`, and
-  `judge-panel` recipes.
+  `judge-panel` recipes — plus custom topologies via `registerTopology()`.
 - Multi-Agent trust / policy / audit, operator UX, and a deterministic
   eval / replay harness with regression gates.
 - State Explosion Management: derived, fingerprinted summaries and compact
@@ -82,6 +83,10 @@ records.
   vendor plugin manifest (Claude/Codex/…) with a fail-closed drift gate.
 - Release and migration discipline with fixture compatibility, version sync,
   and dry-run release checks.
+- **NEW v0.1.53**: Capability & Topology Registry — agents can extend CW at
+  runtime. `registerCapabilityHandler({ descriptor, run })` auto-registers new
+  tools across CLI + MCP + Workbench. `registerTopology(definition)` adds custom
+  topologies with data-driven role expansion.
 
 ## Repository
 
@@ -90,6 +95,7 @@ records.
 - Runtime source: `plugins/cool-workflow/src/`
 - Committed runtime output: `plugins/cool-workflow/dist/`
 - License: BSD-2-Clause
+- Version: v0.1.53
 
 ## Source Notes
 
@@ -99,6 +105,5 @@ This wiki was organized from local Obsidian notes under:
 /Users/lukebai/Documents/Nick/Cool Workflow/
 ```
 
-It was first organized on 2026-06-07 and last reconciled with the current
-repository docs and the v0.1.29 code surface on 2026-06-08
-(38 source modules · 34 docs · 29 smoke tests · 6 workflow apps · 30 releases).
+It was first organized on 2026-06-07, last reconciled on 2026-06-10
+(36 source modules · 46 docs · 45 smoke tests · 6 workflow apps · 53 releases).

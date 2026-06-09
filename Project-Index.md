@@ -1,17 +1,17 @@
 # Cool Workflow Project Index
 
 Generated from the repository code by `npm run sync:project-index`; snapshot last
-reconciled on 2026-06-08.
+reconciled on 2026-06-10.
 
 ## Snapshot
 
 - Package: `cool-workflow`
-- Version: `0.1.29`
-- Source modules: `38`
+- Version: `0.1.53`
+- Source modules: `36`
 - Workflow apps: `6`
-- Docs: `34`
-- Smoke tests: `29`
-- Releases: `30`
+- Docs: `46`
+- Smoke tests: `45`
+- Releases: `53`
 - Repository: https://github.com/coo1white/cool-workflow
 
 > Note: the per-module listing below the snapshot may lag the live tree. Run
@@ -26,6 +26,9 @@ workflow app -> runner -> dispatch -> isolated workers
 
 multi-agent host -> topology -> blackboard/coordinator
     -> fanout/fanin -> candidate score/select
+
+capability handler -> register -> dispatch -> CLI / MCP / Workbench
+topology registry   -> register -> list / validate / apply
 ```
 
 ## Source Map
@@ -66,15 +69,22 @@ multi-agent host -> topology -> blackboard/coordinator
 | --- | --- |
 | [multi-agent.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/multi-agent.ts) | Persists multi-agent runs, roles, groups, memberships, fanouts, and fanins. |
 | [coordinator.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/coordinator.ts) | Owns blackboard topics, messages, context, artifacts, snapshots, and coordinator decisions. |
-| [topology.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/topology.ts) | Defines and applies official map-reduce, debate, and judge-panel topologies. |
+| [topology.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/topology.ts) | Defines and applies official topologies + `registerTopology()` open registry. |
 | [multi-agent-host.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/multi-agent-host.ts) | Provides the preferred host loop for run, status, step, blackboard, score, and select. |
+
+### Extensibility (v0.1.53)
+
+| Module | Responsibility |
+| --- | --- |
+| [capability-dispatcher.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/capability-dispatcher.ts) | Thin Map-based dispatch pipe: `registerCapabilityHandler()`, `dispatchCapability()`, `resolveCliPath()`, `resolveMcpTool()`. |
+| [capability-registry.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/capability-registry.ts) | Single source of truth for all 182 capabilities + bridge exports for dynamic dispatch. |
 
 ### User and host surfaces
 
 | Module | Responsibility |
 | --- | --- |
-| [cli.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/cli.ts) | Routes human CLI commands to runtime, app, topology, multi-agent, and operator flows. |
-| [mcp-server.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/mcp-server.ts) | Exposes JSON-RPC/MCP tool parity for agent hosts. |
+| [cli.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/cli.ts) | Routes human CLI commands to runtime, app, topology, multi-agent, and operator flows. Dynamic dispatch fallback in all 27 nested switch defaults. |
+| [mcp-server.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/mcp-server.ts) | Exposes JSON-RPC/MCP tool parity for agent hosts. Dynamic dispatch fallback in switch default. |
 | [operator-ux.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/operator-ux.ts) | Formats status, reports, graph, worker, candidate, feedback, commit, and trust summaries. |
 | [workflow-app-sdk.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/workflow-app-sdk.ts) | Validates app manifests and loads app entrypoints. |
 | [workflow-api.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/workflow-api.ts) | Provides the fluent workflow, phase, task, artifact, and input API. |
@@ -86,6 +96,7 @@ multi-agent host -> topology -> blackboard/coordinator
 ### Other Source Modules
 
 - [state-migrations.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/state-migrations.ts)
+- [capability-core.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/capability-core.ts)
 
 ## Workflow Apps
 
@@ -103,6 +114,7 @@ multi-agent host -> topology -> blackboard/coordinator
 - [Agent Workflow SDK](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/agent-sdk.md)
 - [CANDIDATE-SCORING(7)](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/candidate-scoring.7.md)
 - [Canonical Workflow Apps](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/canonical-workflow-apps.7.md)
+- [Capability & Topology Registry](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/capability-topology-registry.7.md)
 - [Coordinator / Blackboard](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/coordinator-blackboard.7.md)
 - [Dogfood One Real Repo](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/dogfood-one-real-repo.7.md)
 - [End-to-End Golden Path](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/end-to-end-golden-path.7.md)

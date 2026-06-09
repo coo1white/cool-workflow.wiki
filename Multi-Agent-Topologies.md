@@ -1,7 +1,8 @@
 # Multi-Agent Topologies
 
 CW v0.1.19 adds official topology recipes on top of the Multi-Agent Runtime
-Core and Coordinator / Blackboard.
+Core and Coordinator / Blackboard. v0.1.53 opens the topology system: custom
+topologies can be registered at runtime via `registerTopology()`.
 
 Topologies are userland recipes, not hidden automation. Applying a topology
 materializes ordinary CW records:
@@ -60,6 +61,55 @@ Use for:
 - multi-reviewer scoring
 - panel-style acceptance decisions
 
+## Custom Topologies (v0.1.53)
+
+Any module can register a custom topology at runtime. Topology ids are now open
+strings — no longer a closed union type.
+
+```typescript
+import { registerTopology } from "./topology";
+
+registerTopology({
+  schemaVersion: 1,
+  id: "swarm",
+  title: "Swarm",
+  summary: "Parallel swarm agents with consensus voting.",
+  roles: [
+    { id: "swarm-agent", title: "Swarm Agent",
+      responsibilities: ["Produce shard result with evidence."],
+      requiredEvidence: ["swarm output artifact"],
+      expectedArtifacts: ["swarm result"],
+      faninObligations: ["indexed swarm artifact"],
+      count: 5 }
+  ],
+  groups: [{ id: "swarm", title: "Swarm Group", roleIds: ["swarm-agent"] }],
+  blackboardTopics: [
+    { id: "swarm-outputs", title: "Swarm Outputs", description: "Agent results." }
+  ],
+  phases: [
+    { id: "execute", title: "Execute", roleIds: ["swarm-agent"],
+      fanout: true, fanin: false,
+      requiredEvidence: ["swarm output artifact"],
+      coordinatorDecisionKinds: ["artifact-index"] },
+    { id: "consensus", title: "Consensus", roleIds: ["synthesizer"],
+      fanout: false, fanin: true,
+      requiredEvidence: ["all swarm evidence"],
+      coordinatorDecisionKinds: ["candidate-synthesis"] }
+  ],
+  fanoutStrategy: "one membership per swarm agent role",
+  faninStrategy: "consensus requires all swarm agent evidence",
+  requiredEvidence: ["swarm output artifact", "consensus synthesis"],
+  coordinatorDecisions: ["artifact-index", "candidate-synthesis"],
+  candidateExpectations: ["Synthesis cites swarm agent provenance."],
+  verifierGates: ["Swarm fanin must be ready before commit."]
+});
+```
+
+Custom topologies auto-appear in `topology list`, `topology validate`, and
+`topology apply`. Role expansion is data-driven: `role.count` controls how many
+instances are materialized. Backward compat with the official topologies is
+preserved — `mapperCount` and `judgeCount` input overrides still work.
+
 ## CLI
 
 ```bash
@@ -71,6 +121,7 @@ node scripts/cw.js topology validate map-reduce
 node scripts/cw.js topology apply <run-id> map-reduce --task <task-id> --mappers 2
 node scripts/cw.js topology apply <run-id> debate --id debate-round --rounds 2
 node scripts/cw.js topology apply <run-id> judge-panel --judges 3
+node scripts/cw.js topology apply <run-id> swarm --task <task-id>   # custom topology
 node scripts/cw.js topology summary <run-id>
 node scripts/cw.js topology graph <run-id>
 ```
@@ -105,3 +156,11 @@ missing evidence as complete.
 - deterministic next action
 
 Trust audit summaries include topology event counts.
+
+## See Also
+
+- [[Capability and Topology Registry]]
+- [[Home]]
+- [[Runtime Contract]]
+- Repo doc: `docs/multi-agent-topologies.7.md`
+- Repo doc: `docs/capability-topology-registry.7.md`
