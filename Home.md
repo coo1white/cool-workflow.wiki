@@ -1,6 +1,6 @@
 # Cool Workflow Wiki
 
-Cool Workflow, or CW, is an independent Agent Workflow SDK by COOLWHITE LLC.
+Cool Workflow, or CW, is an independent auditable workflow control-plane by COOLWHITE LLC.
 
 Its goal is to turn agent work from one-off prompt improvisation into an
 inspectable workflow runtime:
@@ -50,7 +50,7 @@ records.
 
 ## Current Capability Map
 
-- Workflow App SDK for versioned, validated, reusable workflow apps.
+- Workflow App framework for versioned, validated, reusable workflow apps.
 - CLI runtime for planning, dispatching, result recording, scoring, committing,
   reporting, scheduling, and routine triggers.
 - MCP JSON-RPC surface for host integrations.

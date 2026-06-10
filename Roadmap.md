@@ -11,7 +11,7 @@ Reconciled with the current **v0.1.53** code surface on 2026-06-10.
 - Candidate scoring
 - Verifier-gated commits
 - Sandbox Profiles
-- Workflow App SDK
+- Workflow App framework
 
 ## End-to-End Runtime Layer
 

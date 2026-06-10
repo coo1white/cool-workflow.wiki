@@ -86,7 +86,7 @@ topology registry   -> register -> list / validate / apply
 | [cli.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/cli.ts) | Routes human CLI commands to runtime, app, topology, multi-agent, and operator flows. Dynamic dispatch fallback in all 27 nested switch defaults. |
 | [mcp-server.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/mcp-server.ts) | Exposes JSON-RPC/MCP tool parity for agent hosts. Dynamic dispatch fallback in switch default. |
 | [operator-ux.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/operator-ux.ts) | Formats status, reports, graph, worker, candidate, feedback, commit, and trust summaries. |
-| [workflow-app-sdk.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/workflow-app-sdk.ts) | Validates app manifests and loads app entrypoints. |
+| [workflow-app-framework.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/workflow-app-framework.ts) | Validates app manifests and loads app entrypoints. |
 | [workflow-api.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/workflow-api.ts) | Provides the fluent workflow, phase, task, artifact, and input API. |
 | [daemon.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/daemon.ts) | Runs scheduled tasks through the desktop scheduler daemon. |
 | [scheduler.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/scheduler.ts) | Creates, stores, computes, and runs schedules. |
@@ -107,11 +107,11 @@ topology registry   -> register -> list / validate / apply
 | `pr-review-fix-ci` - Review a pull request or branch, inspect CI failures, diagnose actionable issues, optionally patch, verify, and summarize with evidence. | canonical | `repo`, `pr`, `branch`, `base`, `ci`, `mode` | `readonly`, `workspace-write` | [manifest](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/apps/pr-review-fix-ci/app.json) / [workflow](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/apps/pr-review-fix-ci/workflow.js) |
 | `release-cut` - Prepare a release with checklist discipline: version checks, changelog, tests, packaging, release notes, and final verification. | canonical | `repo`, `version`, `previousVersion`, `releaseBranch`, `dryRun` | `readonly`, `workspace-write` | [manifest](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/apps/release-cut/app.json) / [workflow](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/apps/release-cut/workflow.js) |
 | `research-synthesis` - Split a research question into claims, investigate sources, cross-check evidence, verify claims, and synthesize a concise answer. | canonical | `question`, `source`, `scope`, `freshness` | `readonly`, `locked-down` | [manifest](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/apps/research-synthesis/app.json) / [workflow](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/apps/research-synthesis/workflow.js) |
-| `workflow-app-sdk-demo` - Small SDK app showing inputs, phases, evidence gates, and sandbox profile hints. | example | `question` | `readonly`, `workspace-write` | [manifest](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/apps/workflow-app-sdk-demo/app.json) / [workflow](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/apps/workflow-app-sdk-demo/workflow.js) |
+| `workflow-app-framework-demo` - Small framework app showing inputs, phases, evidence gates, and sandbox profile hints. | example | `question` | `readonly`, `workspace-write` | [manifest](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/apps/workflow-app-framework-demo/app.json) / [workflow](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/apps/workflow-app-framework-demo/workflow.js) |
 
 ## Documentation Map
 
-- [Agent Workflow SDK](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/agent-sdk.md)
+- [auditable workflow control-plane](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/agent-framework.md)
 - [CANDIDATE-SCORING(7)](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/candidate-scoring.7.md)
 - [Canonical Workflow Apps](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/canonical-workflow-apps.7.md)
 - [Capability & Topology Registry](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/capability-topology-registry.7.md)
@@ -137,7 +137,7 @@ topology registry   -> register -> list / validate / apply
 - [Unix-Inspired Workflow Principles](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/unix-principles.md)
 - [VERIFIER-GATED-COMMIT(7)](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/verifier-gated-commit.7.md)
 - [WORKER-ISOLATION(7)](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/worker-isolation.7.md)
-- [Workflow App SDK](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/workflow-app-sdk.7.md)
+- [Workflow App framework](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/workflow-app-framework.7.md)
 
 ## Test Surface
 
@@ -161,7 +161,7 @@ Smoke tests mirror the public contracts. The high-signal suites are:
 - [state-node-smoke.js](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/test/state-node-smoke.js)
 - [verifier-gated-commit-smoke.js](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/test/verifier-gated-commit-smoke.js)
 - [worker-isolation-smoke.js](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/test/worker-isolation-smoke.js)
-- [workflow-app-sdk-smoke.js](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/test/workflow-app-sdk-smoke.js)
+- [workflow-app-framework-smoke.js](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/test/workflow-app-framework-smoke.js)
 
 ## Sync Targets
 
