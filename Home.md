@@ -23,6 +23,12 @@ TypeScript output.
 - [[Multi-Agent Topologies]]
 - [[Capability and Topology Registry]]
 - [[Distribution Strategy]]
+
+**The differentiator (v0.1.77–v0.1.78):**
+
+- [[Telemetry Attestation and Tamper-Evidence]] — the moat: prove reported usage is real and unedited, offline.
+- [[Concurrent Failure Semantics]] — collect-all + kill-on-timeout under concurrency.
+- [[Boundary Contracts]] — schema validation, token budget, the one-way boundary welded into types.
 - [[CLI MCP Parity]]
 - [[Run Registry Control Plane]]
 - [[Execution Backends]]
@@ -83,10 +89,22 @@ records.
   vendor plugin manifest (Claude/Codex/…) with a fail-closed drift gate.
 - Release and migration discipline with fixture compatibility, version sync,
   and dry-run release checks.
-- **NEW v0.1.53**: Capability & Topology Registry — agents can extend CW at
-  runtime. `registerCapabilityHandler({ descriptor, run })` auto-registers new
-  tools across CLI + MCP + Workbench. `registerTopology(definition)` adds custom
-  topologies with data-driven role expansion.
+- Capability & Topology Registry (v0.1.53): agents extend CW at runtime —
+  `registerCapabilityHandler` / `registerTopology` with data-driven role expansion.
+- **Workflow orchestration (v0.1.77)**: ed25519-attested, tamper-evident telemetry
+  (Track 1); concurrent `parallel()` batches with collect-all + kill-on-timeout
+  (Track 2); per-task schema validation, `tokenBudget` enforcement, and a
+  compile-time one-way executor boundary (Track 3).
+- **Distribution (v0.1.78)**: published to npm (`npm i -g cool-workflow` / `npx
+  cool-workflow`); `--agent-command builtin:claude` completes real-agent workers;
+  `cw demo tamper` proves tamper-evidence in one hermetic command.
+
+## Install
+
+```bash
+npm install -g cool-workflow     # then: cw …
+npx cool-workflow demo tamper    # 30-second tamper-evidence proof
+```
 
 ## Repository
 

@@ -1,6 +1,24 @@
 # Roadmap
 
-Reconciled with the current **v0.1.53** code surface on 2026-06-10.
+Reconciled with the current **v0.1.78** code surface (published to npm) on 2026-06-11.
+
+## Workflow Orchestration — Tracks 1–3 (v0.1.77, all reviewer-gated) 🆕
+
+- **Track 1 — [[Telemetry Attestation and Tamper-Evidence]]**: ed25519-attested
+  usage + tamper-evident hash-chained ledger + opt-in fail-closed mode. The moat.
+- **Track 2 — [[Concurrent Failure Semantics]]**: concurrent `parallel()` batches
+  with collect-all + kill-on-timeout; 16-agent hang/crash/dirty acceptance proof.
+- **Track 3 — [[Boundary Contracts]]**: per-task schema validation, `tokenBudget`
+  enforcement, one-way boundary welded into the type layer. (Data-dependent
+  scheduling interpreter remains deferred.)
+
+## Working onboarding + distribution (v0.1.78) 🆕
+
+- `--agent-command builtin:claude` completes real-agent workers read-only; the
+  cross-directory quickstart crash fixed; declared input defaults stop `{{name}}`
+  leaks. Live dogfood proof committed.
+- **Published to npm** as `cool-workflow` (bins `cw` / `cool-workflow`, MCP server
+  bundled). `npx cool-workflow demo tamper` is the headline differentiator demo.
 
 ## Completed Foundation
 
@@ -62,12 +80,13 @@ Reconciled with the current **v0.1.53** code surface on 2026-06-10.
 
 ## Open Follow-Ups
 
+- **Data-dependent scheduling interpreter** (Track 3, deferred): Layer 2 reading a
+  previous agent's output to decide the next dispatch, behind the one-way boundary.
+- **Distribution / GTM**: the code is now npm-installable with a working onboarding
+  and a headline demo — the current bottleneck is reach (users), not features.
 - Real container/remote/ci backend integrations beyond the contract-conformant
-  delegating drivers
-- Richer graph inspection; node snapshot, diff, and replay
-- Contract migration tooling
-- Deeper persisted failure-node payloads
-- Control-plane scheduling/queue policies on top of the Run Registry
+  delegating drivers.
+- Deeper persisted failure-node payloads.
 
 ## Known Boundary
 

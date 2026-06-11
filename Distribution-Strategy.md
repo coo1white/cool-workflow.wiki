@@ -1,5 +1,11 @@
 # Distribution Strategy
 
+> **Shipped (v0.1.78)**: published to npm as
+> [`cool-workflow`](https://www.npmjs.com/package/cool-workflow) — zero runtime
+> dependencies, `dist/` committed, bins `cw` / `cool-workflow`, MCP server at
+> `dist/mcp-server.js`. `npm i -g cool-workflow` or `npx cool-workflow …`. The npm
+> registry is now the primary front door alongside the per-vendor plugin manifests.
+
 Cool Workflow should be MCP-first, CLI-backed, skill-packaged, and
 runtime-compatible.
 
@@ -58,10 +64,10 @@ skills and adapters
 Every serious coding agent can run shell commands.
 
 ```bash
-node scripts/cw.js list
-node scripts/cw.js plan architecture-review --repo /path/to/repo --question "Is this architecture sound?"
-node scripts/cw.js dispatch <run-id> --limit 6
-node scripts/cw.js report <run-id>
+npx cool-workflow list                  # installed: cw list
+cw plan architecture-review --repo /path/to/repo --question "Is this architecture sound?"
+cw dispatch <run-id> --limit 6
+cw report <run-id>
 ```
 
 ## MCP As Cross-App Protocol
