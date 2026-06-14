@@ -33,3 +33,16 @@
 - [Repository](https://github.com/coo1white/cool-workflow)
 - [README](https://github.com/coo1white/cool-workflow#readme)
 - [Docs Directory](https://github.com/coo1white/cool-workflow/tree/main/plugins/cool-workflow/docs)
+
+## GitHub Showcase Drafts
+
+- [[GitHub Showcase Home]]
+- [[GitHub Showcase Quickstart]]
+- [[GitHub Showcase Workflow Apps]]
+- [[GitHub Showcase Architecture]]
+- [[GitHub Showcase Trust And Audit]]
+- [[GitHub Showcase Recovery And Restore]]
+- [[GitHub Showcase Commands or API]]
+- [[GitHub Showcase MCP And Manifests]]
+- [[GitHub Showcase Operations]]
+- [[GitHub Showcase FAQ]]
