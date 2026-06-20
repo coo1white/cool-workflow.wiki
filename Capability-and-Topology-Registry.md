@@ -169,15 +169,15 @@ Now it checks `role.count`:
 
 ## Key Design Decisions
 
-1. **Mechanism is a Map.** No lazy loading, no dependency injection, no DI container. A `Map<string, T>` with `register()` and `get()`.
+1. **Mechanism over policy, per layer.** Capabilities are a static declared table (`BUILTIN_CAPABILITIES`, read at build/check time — no `register()` at runtime). The topology registry is the open runtime Map — a `Map<string, MultiAgentTopologyDefinition>` with `registerTopology()` and `getTopologyDefinition()`. No DI container, no lazy loading.
 
 2. **Policy is declaration at import time.** What exists is what was registered when modules loaded. No runtime config file that can silently change behavior.
 
 3. **Fail closed.** Unknown capability id → `CapabilityError("not-found")`. Unknown topology id → validation error `"unknown-topology"`. Never silent fallback.
 
-4. **Backward compat.** All existing 199 capabilities and 3 official topologies work unchanged. Dynamic dispatch is additive, not replacement.
+4. **One source of truth.** All 199 capabilities and 3 official topologies are declared once. (v0.1.53 also shipped a dynamic *capability* dispatcher meant to route handlers at runtime; it had zero call sites and was removed as dead code in v0.1.81 (#131). Capabilities are declared, not runtime-dispatched.)
 
-5. **Single import surface.** `capability-registry.ts` re-exports all dispatcher primitives. Consumers import from one place.
+5. **Single import surface.** `capability-registry.ts` is the one place the declared capability table and its parity helpers live; `cli.ts` and `mcp-server.ts` are validated against it. Consumers import from one place.
 
 ## See Also
 
