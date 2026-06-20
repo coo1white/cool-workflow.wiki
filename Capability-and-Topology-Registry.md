@@ -55,16 +55,20 @@ No second registration call. Both front doors read this one table, so the
 capability appears on the CLI and as an MCP tool together, and the fail-closed
 parity gate (`npm run parity:check`) blocks the release if the two ever drift.
 
-### Dispatch flow
+### Routing flow
+
+Each front door routes to the row's shared core `entry` with its own explicit
+`switch` (there is no runtime dispatcher; the table is what the switches are
+validated against):
 
 ```
 CLI: cw my new-tool --json
-     -> resolve ["my", "new-tool"] -> "my.new.tool" in BUILTIN_CAPABILITIES
-     -> run the row's shared core `entry`  -> render terse text (or --json)
+     -> cli.ts switch matches "my new-tool" -> the "my.new.tool" row's shared core `entry`
+     -> render terse text (or --json)
 
 MCP: cw_my_new_tool
-     -> resolve "cw_my_new_tool"   -> "my.new.tool" in BUILTIN_CAPABILITIES
-     -> run the SAME shared core `entry`   -> render structured JSON
+     -> mcp-server.ts switch matches "cw_my_new_tool" -> the SAME shared core `entry`
+     -> render structured JSON
 ```
 
 ### Why one table
