@@ -1,7 +1,7 @@
 # Execution Backends (v0.1.29)
 
 How CW lifts execution out of the kernel into a pluggable driver layer —
-`node`, `bun`, `shell`, `container`, `remote`, `ci` — without the kernel ever
+`node`, `bun`, `shell`, `container`, `remote`, `ci`, `agent` — without the kernel ever
 learning which driver ran a task.
 
 The design mantra for this layer:

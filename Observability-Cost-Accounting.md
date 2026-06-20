@@ -24,13 +24,16 @@ durable run state -> pure projection -> rates/durations + attested usage -> cost
 
 The runtime is MECHANISM — it records attested usage and derives rates/durations. The pricing table is POLICY — supplied as DATA (`CostPolicy`), not baked into the kernel. The same attested usage yields different cost reports under different pricing without touching the runtime. A bundled EXAMPLE policy lives at `manifest/pricing.policy.json` (USD per 1e6 tokens, an editable starting point — not a live price feed); pass `--pricing <path>` to use your own, or `--pricing default` for the bundled example. With no policy supplied, cost is `unpriced`/`unreported`, never guessed. CW never measures cost.
 
+
+The same attested usage also drives bounded dynamic control flow: a `loop(...)` with `until:{kind:"budget-target", target}` scales its rounds toward a token target read from this attested-only usage, while the fail-closed `limits.tokenBudget` cap stays the absolute backstop that can never be overshot.
+
 ## Principles
 
 1. **Derive, never collect.** Every number is a projection of existing durable state. `deriveMetricsReport(run, { now, policy })` is a PURE function of one run's state, an injected `now`, and an optional pricing policy. There is no metrics store. The only now-derived field is `generatedAt`; durations are computed from recorded timestamps, so a report over a fixed snapshot is byte-reproducible (eval/replay agnostic).
 
 2. **Durations come from recorded timestamps.** `dispatchedAt`→`completedAt` for tasks, `createdAt`→worker output `recordedAt` for workers, `createdAt`→`updatedAt` for the run. Nothing is sampled live.
 
-3. **Three rates, each with its own arithmetic.** The failure rate pools failed/rejected workers, failed memberships, failed un-worker-backed tasks, and unresolved (`open`/`tasked`) feedback over the total of those samples. The verifier pass rate counts `verifier` state nodes whose status is a pass (`verified`/`committed`) against decided gates (pass + `failed`/`rejected`/`blocked`); pending/running gates are undecided and excluded. The candidate acceptance rate counts `selected`/`verified` candidates over all candidate records.
+3. **Three rates, each with its own arithmetic.** The failure rate pools failed/rejected workers, failed memberships, failed un-worker-backed tasks, and unresolved (`open`/`tasked`) feedback over the total of those samples. The verifier pass rate counts `verifier` state nodes whose status is a pass (`verified`/`completed`/`committed`) against decided gates (pass + `failed`/`rejected`/`blocked`); pending/running gates are undecided and excluded. The candidate acceptance rate counts `selected`/`verified` candidates over all candidate records.
 
 4. **A counter you cannot trust is worse than none.** Each rate is a `RateMetric` carrying `state` (`ok`/`n/a`), `count`, `total`, `rate`, and per-bucket sample counts. Over zero samples the state is `n/a` and `count`/`rate` are `null` — never `0`. No divide-by-zero, no partial-data rate presented as complete. Sample counts and buckets accompany every rate so a reader can audit the numerator and denominator.
 

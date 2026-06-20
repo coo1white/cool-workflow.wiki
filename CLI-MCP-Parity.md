@@ -34,7 +34,7 @@ one core entry -> CLI rendering (human)
 
 ## 1. One Source, Two Renderings
 
-The capability registry is the single source of truth, not two lists kept in sync by hand. The parity matrix — one row per capability showing its CLI command, MCP tool, shared core entry, surface, and payload relationship — is derived from the live registry, not authored. The matrix is machine-complete by design: 132 capabilities, 129 MCP tools.
+The capability registry is the single source of truth, not two lists kept in sync by hand. The parity matrix — one row per capability showing its CLI command, MCP tool, shared core entry, surface, and payload relationship — is derived from the live registry, not authored. The matrix is machine-complete by design: 199 capabilities, 186 MCP tools.
 
 ## 2. The Human Contract and the Machine Contract Do Not Interfere
 
@@ -47,7 +47,7 @@ A capability marked `payloadIdentical` returns the same canonical JSON from `cw 
 
 ## 3. Divergence Is Declared, Never Silent
 
-A capability may live on one surface only, or carry a divergent payload — but never silently. It must carry a recorded `reason` in the registry. Three capabilities are CLI-only:
+A capability may live on one surface only, or carry a divergent payload — but never silently. It must carry a recorded `reason` in the registry. Several capabilities are CLI-only; for example:
 
 - `help` — human help text. MCP hosts enumerate capabilities via `tools/list`, not a help command.
 - `loop` — a convenience alias of `schedule create` with `kind=loop`. MCP hosts use `cw_schedule_create` with `kind=loop`.
@@ -79,37 +79,18 @@ v0.1.27 closed the historical gaps. It added MCP peers `cw_init`, `cw_next`, `cw
 
 ## Why It Matters
 
-Parity is the seam that lets the rest of the system stay surface-agnostic. Because both front doors render one declared registry, every later layer can be added once and reach both. The v0.1.28 [[Run Registry Control Plane]] added 13 control-plane capabilities declared once in the capability registry and validated by this same fail-closed gate, so each `cw <cmd> --json` is schema-identical to its `cw_<tool>`. The v0.1.29 [[Execution Backends]] layer is inspected via `backend list|show|probe` and selected by `--backend` (parallel to `--sandbox`), with a result/evidence envelope that is schema-identical across backends — so the parity surface is unchanged regardless of which backend executed a run. In CW, parity is not a convention; it is a derived, declared, and enforced property of the build. It is not done until it is documented and tested.
+Parity is the seam that lets the rest of the system stay surface-agnostic. Because both front doors render one declared registry, every later layer can be added once and reach both. The v0.1.28 [[Run Registry Control Plane]] added 13 control-plane capabilities declared once in the capability registry and validated by this same fail-closed gate, so each `cw <cmd> --json` is schema-identical to its `cw_<tool>`. The v0.1.29 [[Execution Backends]] layer is inspected via `backend list|show|probe` and selected by `--backend` (parallel to `--sandbox`), with a result/evidence envelope that is schema-identical across backends — so the parity surface is unchanged regardless of which backend executed a run.
 
-## What v0.1.53 Added: Dynamic Capability Dispatch
+Later capabilities follow the same rule. `cw run --drive --incremental` (incremental resume — reuse the cached result of every step whose inputs are unchanged) is declared once in the registry and validated by this same gate, so its `cw run --json` payload is schema-identical to the `cw_run_drive` MCP result and incremental resume behaves the same on both front doors. In CW, parity is not a convention; it is a derived, declared, and enforced property of the build. It is not done until it is documented and tested.
 
-v0.1.53 extends the parity architecture with a thin Map-based dispatch pipe
-(`src/capability-dispatcher.ts`). The `CapabilityHandler` interface carries
-`descriptor` (the same `CapabilityDescriptor` from the registry) plus a
-`run(args, ctx)` function.
+## How A Capability Is Added
 
-**Mechanism:** `dispatchCapability(id, args, ctx)` routes to the registered
-handler. `resolveCliPath(["gc", "plan"])` maps CLI tokens to a capability id.
-`resolveMcpTool("cw_gc_plan")` maps an MCP tool name to a capability id.
-
-**Policy:** which handlers exist is declared via `registerCapabilityHandler()`
-at module load time. The built-in 182 capabilities continue through their
-existing hardcoded switch cases. Dynamic dispatch is a **fallback** — it
-activates when a command/tool is not found in the legacy switches.
-
-This means an agent can add a new capability with ONE call:
-
-```typescript
-registerCapabilityHandler({
-  descriptor: { capability: "my.tool", surface: "both", /* ... */ },
-  run: async (args, ctx) => ctx.runner.listWorkflows()
-});
-```
-
-And it auto-works on CLI (`cw my tool --json`) and MCP (`cw_my_tool`) without
-editing `cli.ts`, `mcp-server.ts`, or `orchestrator.ts`. The parity gate still
-checks the declared registry — a handler without a registered descriptor fails
-closed.
+A new runtime capability is added once, as one row in the declarative
+`BUILTIN_CAPABILITIES: CapabilityDescriptor[]` table in `src/capability-registry.ts`.
+The row names ONE shared core `entry` (the single source both surfaces route through)
+plus its `cli` and `mcp` bindings. Both front doors read that one table; the parity
+gate fails closed on any drift between them. There is no separate per-surface
+registration step — the table is the mechanism, and the two renderings are policy.
 
 ## See Also
 

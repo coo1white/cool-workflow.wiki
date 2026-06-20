@@ -39,6 +39,9 @@ plugins/cool-workflow/apps/<app-id>/workflow.js
 Legacy `workflows/*.workflow.js` files remain loadable as compatibility
 wrappers.
 
+
+An app can also run another app as a child: a task built with `subWorkflow:{appId,...}` plans and drives that child app and binds its report back as the task result. The child gets a deterministic run id; nesting is hard-capped in depth with a cycle guard (it refuses an appId already on the path), and the parent records one honest `worker.sub-workflow` cross-link audit event.
+
 ## Canonical Apps
 
 Current canonical apps include:

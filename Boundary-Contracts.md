@@ -31,6 +31,9 @@ re-checks at round entry so it cannot overshoot by more than a batch width.
 Compose with the Track 1 **fail-closed telemetry** policy for strict accounting:
 budget-against-*attested*-usage. See [[Telemetry Attestation and Tamper-Evidence]].
 
+
+This fail-closed `limits.tokenBudget` cap is also the absolute backstop for budget-aware loop scaling: a `loop(...)` phase with `until:{kind:"budget-target", target}` scales its rounds toward a token target, but can never spend past this cap.
+
 ## 3. The one-way boundary, welded into the type layer
 
 The red line — CW receives only structured **data** from the executor, never a

@@ -82,7 +82,6 @@ multi-agent host -> topology -> blackboard/coordinator
 
 - [agent-config.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/agent-config.ts)
 - [capability-core.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/capability-core.ts)
-- [capability-dispatcher.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/capability-dispatcher.ts)
 - [capability-registry.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/capability-registry.ts)
 - [collaboration.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/collaboration.ts)
 - [contract-migration.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/contract-migration.ts)
@@ -90,6 +89,7 @@ multi-agent host -> topology -> blackboard/coordinator
 - [evidence-grounding.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/evidence-grounding.ts)
 - [evidence-reasoning.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/evidence-reasoning.ts)
 - [execution-backend.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/execution-backend.ts)
+- [loop-expansion.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/loop-expansion.ts)
 - [multi-agent-eval.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/multi-agent-eval.ts)
 - [multi-agent-operator-ux.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/multi-agent-operator-ux.ts)
 - [multi-agent-trust.ts](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/src/multi-agent-trust.ts)

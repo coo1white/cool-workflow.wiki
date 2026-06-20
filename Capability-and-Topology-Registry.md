@@ -1,68 +1,81 @@
 # Capability and Topology Registry (v0.1.53)
 
-CW v0.1.53 introduces two open registries that let agents extend CW at runtime
-without manual wiring in 4+ files. New capabilities self-register and auto-work
-across CLI, MCP, and Workbench. New topologies self-register and auto-appear
-in `topology list`, `topology validate`, and `topology apply`.
+CW keeps two registries so a capability or a topology is declared in ONE place
+and reaches every surface, with no hand-wiring across 4+ files. Capabilities are
+declared as data — one row per capability in a single table that both front doors
+read — so each command appears on the CLI and as an MCP tool at once. Topologies
+self-register and auto-appear in `topology list`, `topology validate`, and
+`topology apply`.
 
-BSD discipline: **mechanism** (Map / pipe) separate from **policy** (entries).
-Fail-closed on unknown ids.
+BSD discipline: **mechanism** (one table / one Map) separate from **policy** (the
+rows / the entries). Fail-closed on unknown ids.
 
 ## Capability Registry
 
-### Interface
+### One declared table
+
+Every runtime capability is one row in a single declarative table —
+`BUILTIN_CAPABILITIES: CapabilityDescriptor[]` in `src/capability-registry.ts`.
+There is no runtime "register a handler" step for capabilities and no per-surface
+wiring: the table is the mechanism, and the CLI command plus the MCP tool are two
+renderings of the same row.
 
 ```typescript
-interface CapabilityHandler {
-  descriptor: CapabilityDescriptor;
-  run(args: Record<string, unknown>, ctx: CapabilityContext): unknown | Promise<unknown>;
-}
-
-interface CapabilityContext {
-  runner: CoolWorkflowRunner;
-  cwd: string;
+export interface CapabilityDescriptor {
+  capability: string;            // canonical dot-namespaced id, e.g. "worker.list"
+  summary: string;
+  entry: string;                 // the ONE shared core entry both surfaces run
+  surface: "both" | "cli-only" | "mcp-only";
+  cli?: { path: string[]; jsonMode: "default" | "flag" | "human" };
+  mcp?: { tool: string };        // e.g. "cw_worker_list"
+  payloadIdentical?: boolean;    // cw <cmd> --json === cw_<tool> result
+  reason?: string;               // required when surface !== "both" or payload diverges
 }
 ```
 
 ### Adding a new capability
 
-```typescript
-import { registerCapabilityHandler } from "./capability-registry";
+Add one row to the table. The row names the shared core `entry` both surfaces
+route through, plus its `cli` and `mcp` bindings:
 
-registerCapabilityHandler({
-  descriptor: {
-    capability: "my.new.tool",
-    summary: "Does something.",
-    entry: "myNewTool",
-    surface: "both",
-    cli: { path: ["my", "new-tool"], jsonMode: "default" },
-    mcp: { tool: "cw_my_new_tool" }
-  },
-  run: async (args, ctx) => ctx.runner.listWorkflows()
-});
+```typescript
+// src/capability-registry.ts — BUILTIN_CAPABILITIES
+{
+  capability: "my.new.tool",
+  summary: "Does something.",
+  entry: "myNewTool",            // a shared core entry in capability-core.ts
+  surface: "both",
+  cli: { path: ["my", "new-tool"], jsonMode: "default" },
+  mcp: { tool: "cw_my_new_tool" },
+  payloadIdentical: true,
+}
 ```
+
+No second registration call. Both front doors read this one table, so the
+capability appears on the CLI and as an MCP tool together, and the fail-closed
+parity gate (`npm run parity:check`) blocks the release if the two ever drift.
 
 ### Dispatch flow
 
 ```
 CLI: cw my new-tool --json
-     -> resolveCliPath(["my", "new-tool"]) -> "my.new.tool"
-     -> dispatchCapability("my.new.tool", args, ctx)
-     -> handler.run(args, ctx)
+     -> resolve ["my", "new-tool"] -> "my.new.tool" in BUILTIN_CAPABILITIES
+     -> run the row's shared core `entry`  -> render terse text (or --json)
 
 MCP: cw_my_new_tool
-     -> resolveMcpTool("cw_my_new_tool") -> "my.new.tool"
-     -> dispatchCapability("my.new.tool", args, ctx)
-     -> handler.run(args, ctx)
+     -> resolve "cw_my_new_tool"   -> "my.new.tool" in BUILTIN_CAPABILITIES
+     -> run the SAME shared core `entry`   -> render structured JSON
 ```
 
-### Architecture
+### Why one table
 
-- 182 built-in capabilities continue through hardcoded switch cases
-- Dynamic dispatch is a **fallback** — activates only for unknown commands/tools
-- Both CLI (27 nested switch defaults) and MCP (callTool default) try the
-  registry before throwing "Unknown command/tool"
-- `registerCapabilityHandler()` uses last-write-wins dedup by capability id
+- One source of truth: 199 capabilities, 186 MCP tools, each declared once.
+- Both surfaces run the row's single shared `entry` — no logic is stranded in
+  `cli.ts` or `mcp-server.ts`.
+- The parity gate fails closed on any drift: a peer present on one surface but
+  missing from the other, an undeclared live tool, a reasonless surface-only
+  capability, or a payload divergence on a `payloadIdentical` row each block the
+  release.
 
 ## Topology Registry
 
@@ -162,7 +175,7 @@ Now it checks `role.count`:
 
 3. **Fail closed.** Unknown capability id → `CapabilityError("not-found")`. Unknown topology id → validation error `"unknown-topology"`. Never silent fallback.
 
-4. **Backward compat.** All existing 182 capabilities and 3 official topologies work unchanged. Dynamic dispatch is additive, not replacement.
+4. **Backward compat.** All existing 199 capabilities and 3 official topologies work unchanged. Dynamic dispatch is additive, not replacement.
 
 5. **Single import surface.** `capability-registry.ts` re-exports all dispatcher primitives. Consumers import from one place.
 

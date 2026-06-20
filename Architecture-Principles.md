@@ -104,14 +104,14 @@ not become committed state by accident.
 
 ## 6. Mechanism Separate From Policy (v0.1.53)
 
-The capability registry is a thin Map — mechanism. Which capabilities exist
-and what they do is declared separately — policy. The dispatcher is a pipe
-with no knowledge of business logic:
+The capability registry is one declared table — mechanism. Which capabilities
+exist and what they do is declared separately as data — policy. Both front doors
+read the table and route through one shared core entry per capability:
 
 ```text
-Map<string, CapabilityHandler>  ← mechanism
-  registerCapabilityHandler()   ← policy (declared at import time)
-  dispatchCapability()          ← mechanism (routes id -> handler.run())
+BUILTIN_CAPABILITIES: CapabilityDescriptor[]  ← mechanism (one declared table)
+  each row names ONE shared core `entry`      ← the single source both surfaces use
+  the row's `cli` and `mcp` bindings          ← policy (two renderings of that entry)
 ```
 
 Same for topologies:

@@ -37,6 +37,9 @@ wall-clock order the agents finished in, so replay stays byte-stable.
   the drive: a parent backstop timeout fails every job closed as a spawn refusal —
   never a fabricated completion.
 
+
+These per-round guarantees also hold when the round is one turn of a bounded `loop(...)` phase: if a loop round's tasks are authored `parallel`, each round settles through the same collect-all, kill-on-timeout, and deterministic batch-order path, so a hung or dirty hop blocks only the next round, never its siblings.
+
 ## Acceptance (the build-map criterion, now a CI smoke)
 
 `concurrent-failure-semantics-smoke`: 16 agents with a forced **hang + crash +

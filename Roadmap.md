@@ -69,9 +69,10 @@ Reconciled with the current **v0.1.78** code surface (published to npm) on 2026-
 
 ## Agent-Driven Self-Evolution (v0.1.53) 🆕
 
-- **Capability Registry**: `registerCapabilityHandler({ descriptor, run })` —
-  new tools auto-register across CLI + MCP + Workbench. 182 built-in + dynamic
-  dispatch fallback in all 27 CLI switch defaults and the MCP `callTool`.
+- **Capability Registry**: one declarative table — `BUILTIN_CAPABILITIES:
+  CapabilityDescriptor[]` — that both front doors read, so each row reaches the
+  CLI and MCP at once. 199 capabilities / 186 MCP tools, declared once and held in
+  lockstep by the fail-closed `parity:check` gate.
 - **Topology Registry**: `registerTopology(definition)` — custom topologies with
   open `string` ids and data-driven `role.count` expansion. `materializedRoles()`
   no longer hardcodes mapper/judge switch logic.
@@ -81,6 +82,9 @@ Reconciled with the current **v0.1.78** code surface (published to npm) on 2026-
 ## Open Follow-Ups
 
 - **Data-dependent scheduling interpreter** (Track 3, deferred): Layer 2 reading a
+
+  Partly addressed since: a bounded `loop(name, tasks, {maxRounds, until})` phase now lets a named PURE predicate read RECORDED round results (and attested-only usage) to decide whether to run another round, hard-capped at `maxRounds` — a bounded, replay-deterministic step toward data-dependent control. The full Layer-2 form (reading a previous agent's raw output to pick the NEXT dispatch) is still open.
+
   previous agent's output to decide the next dispatch, behind the one-way boundary.
 - **Distribution / GTM**: the code is now npm-installable with a working onboarding
   and a headline demo — the current bottleneck is reach (users), not features.

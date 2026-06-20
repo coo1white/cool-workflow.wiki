@@ -28,6 +28,9 @@ Durable topology run records live in:
 
 ## Official Topologies
 
+![Built-in multi-agent topologies: map-reduce (fan out, fold in), debate (argue then draw a verdict), and judge-panel (N independent judges score one candidate)](assets/topologies.svg)
+
+
 ### map-reduce
 
 Fans out mapper roles, indexes mapper evidence on the blackboard, then reduces
@@ -109,6 +112,9 @@ Custom topologies auto-appear in `topology list`, `topology validate`, and
 `topology apply`. Role expansion is data-driven: `role.count` controls how many
 instances are materialized. Backward compat with the official topologies is
 preserved — `mapperCount` and `judgeCount` input overrides still work.
+
+
+When a topology needs repeated rounds (like debate rebuttals), you can drive it with a bounded dynamic loop phase: `loop(name, tasks, {maxRounds, until})` re-runs a per-round task template and a named pure predicate decides each round. Rounds are hard-capped by `maxRounds` (fail closed) and each round writes a deterministic `loop-control` node.
 
 ## CLI
 

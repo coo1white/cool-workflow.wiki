@@ -2,6 +2,9 @@
 
 CW turns a broad task into durable workflow state.
 
+![The CW pipeline: ask, plan, dispatch (fanning out to parallel agents), verify, commit, ending in a saved report.md with a clickable file.ts:42 citation](assets/pipeline.svg)
+
+
 ```text
 workflow definition
 -> input validation
