@@ -1,5 +1,12 @@
 # Cool Workflow Wiki
 
+**Get a saved, cited report from your AI agent — not a chat message you lose.** The
+agent signs its findings (ed25519); anyone can verify them offline with only the
+public key. CW delegates the model work and keeps the books — it never runs a model
+itself.
+
+![Your AI report, already proven — cw demo tamper forges a signed report three ways and catches every one offline with only the public key](assets/cw-hero.svg)
+
 ## Quick Start
 
 ```bash
@@ -26,13 +33,17 @@ cw -q "..." -deepseek    # DeepSeek
 | `cw update` | Update to latest release |
 | `cw doctor` | Check setup |
 | `cw fix` | Show fix commands |
-| `cw demo tamper` | Prove trust checks work (30s) |
+| `cw demo tamper` | Prove the tamper checks in 30s (no agent needed) |
+| `cw -q "…" --bundle` | Seal the run into one portable, verifiable file |
+| `cw report verify-bundle <file>` | Check a report offline — signed findings present + unaltered |
+| `cw run <app> --drive --incremental` | Re-run fast — reuse every unchanged step |
 
 ## How It Works
 
 CW is a TypeScript control-plane with zero runtime deps. It delegates work to YOUR
-AI agent — it never runs a model itself. Every step is recorded, hash-chained, and
-tamper-evident.
+AI agent — it never runs a model itself. Every step is saved, hash-chained, and
+tamper-evident, and the agent's signed findings can be re-verified offline with
+only the public key.
 
 ```text
 ask simple -> run simple -> verify simple -> resume simple

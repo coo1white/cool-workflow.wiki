@@ -15,8 +15,9 @@ npx cool-workflow demo tamper
 ```
 
 Expected result: stdout ends with a `VERDICT: tamper-evidence holds` line. The
-demo builds a signed telemetry ledger, edits it in two different ways, and shows
-both edits being detected offline.
+demo builds a signed report and forges it three ways — flipping a ledger verdict,
+reusing a signature over inflated tokens, and editing a signed finding — and shows
+all three being detected offline, with only the public key.
 
 For a scriptable proof payload:
 
@@ -84,6 +85,31 @@ cw run resume <run-id> --drive
 
 The default `run resume` view is read-only. Adding `--drive` hands pending work
 to the existing agent delegation loop.
+
+Re-running after a change? Add `--incremental` and CW reuses the cached result of
+every step whose inputs are unchanged, so only the first changed task and what
+depends on it run again:
+
+```bash
+cw run <app> --drive --incremental
+```
+
+## 4. Hand The Report To Someone (Verify Offline)
+
+Seal a finished run into one portable file. The recipient needs nothing but the
+file and the public key:
+
+```bash
+cw -q "…" --bundle                              # seal the run into report.cwrun.json
+cw report verify-bundle report.cwrun.json       # they check it offline
+cw report verify-bundle report.cwrun.json \
+  --require-signatures                          # …and insist the findings are signed
+```
+
+`verify-bundle` re-proves the archive bytes, the telemetry and trust-audit chains,
+and the ed25519 signatures, and confirms every signed finding is in the report
+unaltered — all offline, with only the public key. See
+[Trust And Audit](GitHub-Showcase-Trust-And-Audit.md) for exactly what this proves.
 
 ## From A Source Checkout
 

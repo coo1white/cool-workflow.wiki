@@ -15,15 +15,19 @@ auditable runtime that is existential.
 ### 1. ed25519 attestation (the executor really said this)
 
 The executor signs the canonical usage payload (`usage + runId + taskId +
-promptDigest`, key-sorted JSON) with a private key; CW verifies it against the
-operator's **public** trust key at intake. The verdict is recorded as
-`attested` / `unattested` / `absent` — surfaced loudly, never silently averaged.
-CW only ever holds the public half (`CW_AGENT_ATTEST_PUBKEY` / agent
-`attestPublicKey`).
+promptDigest`, key-sorted JSON, plus a `resultDigest` when it covers the finding)
+with a private key; CW verifies it against the operator's **public** trust key at
+intake. The verdict is recorded as `attested` / `unattested` / `absent` — surfaced
+loudly, never silently averaged. CW only ever holds the public half
+(`CW_AGENT_ATTEST_PUBKEY` / agent `attestPublicKey`).
 
 - `signTelemetry()` / `verifyTelemetryAttestation()` in `telemetry-attestation.ts`.
 - The signature binds the **promptDigest**, so a signature cannot be replayed onto
   a different task or run.
+- When the executor also signs `sha256(result)`, the signature binds the **finding**
+  itself: edit a signed result and CW re-derives a different digest, so the
+  signature no longer matches. `cw report verify-bundle` uses this to prove every
+  signed finding is in the report unaltered, offline, with only the public key.
 
 ### 2. Hash-chained ledger (CW really recorded that, unedited)
 
@@ -52,8 +56,9 @@ budget-against-attested-usage accounting.
 ## See it / verify it
 
 ```bash
-cw demo tamper            # hermetic proof: build a signed ledger, forge it 2 ways, watch it fail offline
+cw demo tamper            # hermetic proof: build a signed report, forge it 3 ways (ledger + signature + result), watch it fail offline
 cw telemetry verify <run> # operator-facing: re-prove a real run's ledger (cw_telemetry_verify on MCP)
+cw report verify-bundle report.cwrun.json   # prove the signed findings are present + unaltered, offline
 ```
 
 `cw demo tamper` is fully hermetic (ephemeral keypair, no model, no network, no

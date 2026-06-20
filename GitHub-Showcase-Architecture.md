@@ -4,6 +4,8 @@ CW is a base system plus userland apps. The runtime owns the mechanisms for
 planning, dispatch, state, verification, and reporting. Workflow apps, model
 choice, pricing policy, and vendor wrappers live outside that kernel.
 
+![The CW pipeline: ask, plan, dispatch (fanning out to parallel agents), verify, commit, ending in a saved report.md with a clickable file.ts:42 citation. CW keeps the books; it never runs the model itself](assets/pipeline.svg)
+
 ```text
 workflow app -> runner -> dispatch -> isolated workers
     -> results -> feedback/candidates -> verifier gate

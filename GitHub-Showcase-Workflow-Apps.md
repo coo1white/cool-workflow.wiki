@@ -4,6 +4,12 @@ CW uses workflow apps as userland. The runtime owns planning, dispatch,
 verification, commits, reports, and state. An app owns the domain-specific
 inputs, phases, task prompts, evidence requirements, and sandbox hints.
 
+A phase can fan work out across many agents using built-in topologies — map-reduce,
+debate, and judge-panel — each with declared collapse semantics (collect-all,
+kill-on-timeout) so a hung or dirty agent never deadlocks the round.
+
+![Built-in multi-agent topologies: map-reduce (fan out, fold in), debate (argue then draw a verdict), and judge-panel (N independent judges score one candidate)](assets/topologies.svg)
+
 ## Inspect Installed Apps
 
 ```bash

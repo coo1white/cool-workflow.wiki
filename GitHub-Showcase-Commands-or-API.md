@@ -64,6 +64,16 @@ See [Workflow Apps](GitHub-Showcase-Workflow-Apps.md) for when to use each one.
 | `cw run inspect-archive PATH` | Check an archive without importing. |
 | `cw run import PATH --target DIR` | Restore an archive under another repo. |
 | `cw run verify-import <run-id> --cwd DIR --strict` | Re-prove restored digests and chains. |
+| `cw run <app> --drive --incremental` | Re-run a workflow, reusing cached results for every step whose inputs are unchanged. |
+
+## Portable Bundles
+
+| Command | Purpose |
+| --- | --- |
+| `cw -q "…" --bundle` | Run, then seal the run into one portable `report.cwrun.json`. |
+| `cw report bundle <run-id> --output PATH` | Seal an existing run into a self-verifying bundle. |
+| `cw report verify-bundle <bundle>` | Verify a bundle offline — archive bytes, chains, signatures, and that every signed finding is present and unaltered. |
+| `cw report verify-bundle <bundle> --require-signatures` | Also refuse a bundle whose findings are not signed. |
 
 ## Verification
 
@@ -85,6 +95,7 @@ MCP tools use `cw_` names and route through the same runtime entries. Examples:
 - `cw_run_import`
 - `cw_run_verify_import`
 - `cw_report`
+- `cw_report_verify_bundle`
 - `cw_telemetry_verify`
 
 Generated manifests are kept in sync from

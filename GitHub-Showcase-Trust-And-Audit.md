@@ -1,8 +1,14 @@
 # GitHub Showcase: Trust And Audit
 
-CW's trust story is intentionally narrow: it proves record integrity and signed
-attribution where configured. It does not prove that an executor's original
-self-report was true.
+The agent signs its findings (ed25519). `cw report verify-bundle` checks — offline,
+with nothing but the public key — that every signed finding is in the report
+**unaltered**. CW holds no private key: the agent signs, CW only verifies.
+
+CW's trust story is intentionally narrow: it proves record integrity, signed
+attribution, and that the signed findings are present and unaltered. It does not
+prove that an executor's original self-report was true.
+
+![cw demo tamper forges a signed report three ways — ledger, signature, result — and catches every one offline with only the public key](assets/cw-hero.svg)
 
 ## Try The Demo
 
@@ -10,12 +16,14 @@ self-report was true.
 npx cool-workflow demo tamper
 ```
 
-The demo builds a signed ledger and forges it in two ways:
+The demo builds a signed report and forges it in **three ways** — each caught
+offline with only the public key:
 
 | Layer | Forgery | Expected result |
 | --- | --- | --- |
 | Ledger | Change a recorded verdict and recompute that record hash. | The downstream hash chain breaks. |
 | Signature | Inflate reported tokens and reuse the old ed25519 signature. | Signature verification fails. |
+| Result | Edit a signed finding after it was signed. | CW re-derives `sha256(result)`; the signature no longer matches. |
 
 For automation:
 
@@ -23,7 +31,7 @@ For automation:
 npx cool-workflow demo tamper --json
 ```
 
-The JSON includes `proven: true` when both tamper cases are caught.
+The JSON includes `proven: true` when all three tamper cases are caught.
 
 ## Verify A Real Run
 
@@ -38,6 +46,26 @@ cw audit verify <run-id>
 | `cw telemetry verify <run-id>` | Recomputes the telemetry ledger chain and record hashes. |
 | `cw telemetry verify <run-id> --pubkey <public.pem>` | Also re-runs ed25519 attribution checks for attested usage. |
 | `cw audit verify <run-id>` | Re-proves the trust-audit event chain for sandbox, policy, and commit-gate decisions. |
+
+## Verify A Portable Report Offline
+
+Hand someone a sealed bundle — they need nothing but the file:
+
+```bash
+cw -q "…" --bundle                              # seal the run into one portable file
+cw report verify-bundle report.cwrun.json       # they check it offline
+cw report verify-bundle report.cwrun.json \
+  --require-signatures                          # …and insist the findings are signed
+```
+
+`verify-bundle` re-proves the archive bytes, the telemetry chain, the trust-audit
+chain, and the ed25519 signatures — **and** cross-checks that every signed finding
+is present in `report.md` unaltered. Edit a finding, in the report or in the
+agent's own result, and the check fails. It is the **forward** guarantee: each
+signed finding is present and unaltered. It does **not** assert the report holds
+*only* signed findings — CW has no key to sign the rendered report, and a
+determined re-chainer can drop a signed finding — so verify the findings you act
+on against the signed results.
 
 ## What A Green Check Means
 
