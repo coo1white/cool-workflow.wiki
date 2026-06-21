@@ -29,6 +29,12 @@ node scripts/cw.js graph <run-id>
 node scripts/cw.js report <run-id> --show
 ```
 
+A local folder (`-dir PATH`, from any directory) or a remote repository (`--link <url>`)
+can stand in for `--repo`. `--link` clones any git host — or downloads a
+`.tar.gz`/`.zip` archive — into a fail-closed, content-addressed cache, then reviews the
+checkout; `cw clones list`/`gc` manage that cache, and the MCP peers are `cw_clones_list` /
+`cw_clones_gc`. See [Commands Or API](GitHub-Showcase-Commands-or-API.md#remote-sources).
+
 ## Operator Commands
 
 ```bash

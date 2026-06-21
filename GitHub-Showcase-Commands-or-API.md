@@ -25,6 +25,30 @@ node plugins/cool-workflow/scripts/cw.js <command>
 
 The `audit-run` token is a CLI-only alias for `quickstart`.
 
+## Remote Sources
+
+Review a project from any directory, or a remote repository by URL. Cloning happens in
+the capability layer (before `plan`), so the deterministic core only ever sees a local
+path; every materialization fails closed (bad URL, blocked scheme, network, or auth → an
+explicit error, never a fabricated run).
+
+| Command | Purpose |
+| --- | --- |
+| `cw -q "…" -dir PATH` | Review a local folder from any directory (alias for `--repo`; `-d`/`--dir` equivalent). |
+| `cw -q "…" --link <git-url>` | Clone a remote git repo (GitHub/GitLab/Bitbucket/`ssh://`/`git@host:`/`file://`) and review the checkout. `-l`/a URL in `-dir`/`--repo` are equivalent. |
+| `cw -q "…" --link <archive-url>` | Download + extract a `.tar.gz`/`.tgz`/`.tar`/`.zip` (e.g. a GitHub "Download ZIP"), snapshot it into a local repo, and review. |
+| `cw -q "…" --link <url> --ref <branch\|tag>` | Pick a branch/tag to clone. |
+| `cw -q "…" --link <url> --refresh` | Re-fetch instead of reusing the cached checkout. |
+| `cw -q "…" --link <url> --check` | Validate the URL + tooling WITHOUT fetching. |
+| `cw clones list` | List cached remote checkouts (origin URL, kind, commit, age, bytes). |
+| `cw clones gc [--older-than-days N]` | Reclaim cached checkouts older than N days (default 30). |
+| `cw clones gc --all` | Reclaim every cached checkout. |
+
+The review report records `Source: <url>@<commit>` and a tamper-evident
+`source.clone`/`source.download` trust-audit event re-provable with `cw audit verify`.
+Credentials in a URL are stripped before anything is cached, printed, or recorded. The
+cache lives under `~/.local/state/cool-workflow/clones/` (honors `CW_HOME`/`XDG_STATE_HOME`).
+
 ## App Commands
 
 | Command | Purpose |
@@ -97,6 +121,8 @@ MCP tools use `cw_` names and route through the same runtime entries. Examples:
 - `cw_report`
 - `cw_report_verify_bundle`
 - `cw_telemetry_verify`
+- `cw_clones_list`
+- `cw_clones_gc`
 
 Generated manifests are kept in sync from
 `plugins/cool-workflow/manifest/plugin.manifest.json`. The load smoke test boots

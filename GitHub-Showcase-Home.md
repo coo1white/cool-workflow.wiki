@@ -22,6 +22,7 @@ Start here:
 
 CW provides mechanisms for:
 
+- reviewing any repository — a local folder (`-dir`) or a remote URL (`--link`, git host or archive),
 - planning workflow apps,
 - dispatching isolated workers,
 - delegating each worker to an external agent,

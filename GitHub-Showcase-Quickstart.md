@@ -37,6 +37,19 @@ npx cool-workflow quickstart architecture-review \
   --agent-command builtin:claude
 ```
 
+Or point it at a folder from anywhere, or a remote repo by URL — no `cd` needed:
+
+```bash
+cw -q "What are the main risks here?" -dir /path/to/your/project
+cw -q "What are the main risks here?" --link https://github.com/owner/repo
+cw -q "What are the main risks here?" --link https://github.com/owner/repo/archive/refs/heads/main.tar.gz
+```
+
+`--link` clones any git host (or downloads a `.tar.gz`/`.zip`) into a content-addressed,
+fail-closed cache and reviews the checkout. The report records `Source: <url>@<commit>`
+plus a tamper-evident audit event; manage the cache with `cw clones list` / `cw clones gc`.
+Validate a URL without fetching: `cw -q "…" --link <url> --check`.
+
 The command prints JSON that includes a `runId`, status, worker counts, and a
 `reportPath`.
 

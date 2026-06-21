@@ -24,11 +24,25 @@ cw -q "..." -codex       # Codex
 cw -q "..." -deepseek    # DeepSeek
 ```
 
+**Review any repo — local folder or a URL** (no `cd` needed):
+
+```bash
+cw -q "What are the risks?" -dir /path/to/project              # a local folder, from anywhere
+cw -q "What are the risks?" --link https://github.com/owner/repo   # clone + review a remote repo
+```
+
+`--link` works with any git host (GitHub/GitLab/Bitbucket/ssh) and with downloadable
+archives (`.tar.gz`/`.zip`). The report records `Source: <url>@<commit>` and a
+tamper-evident audit event; `cw clones list`/`gc` manage the cached checkouts.
+
 ## Commands
 
 | Command | Does |
 |---|---|
 | `cw -q "question" [-claude\|-codex\|-deepseek]` | Full auto architecture review |
+| `cw -q "…" -dir PATH` | Review a local folder from any directory |
+| `cw -q "…" --link <url>` | Review a remote repo by URL (git host or archive) |
+| `cw clones list` / `cw clones gc` | Inspect / reclaim the cached remote checkouts |
 | `cw version` | Show version |
 | `cw update` | Update to latest release |
 | `cw doctor` | Check setup |
