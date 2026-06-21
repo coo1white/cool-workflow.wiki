@@ -50,14 +50,25 @@ fail-closed cache and reviews the checkout. The report records `Source: <url>@<c
 plus a tamper-evident audit event; manage the cache with `cw clones list` / `cw clones gc`.
 Validate a URL without fetching: `cw -q "…" --link <url> --check`.
 
-While it runs you get a **calm, Claude-Code-style live view** — one in-place status line (spinner +
-current action + elapsed) with each tool call folding to a single `✓ Read app.js (0.3s)` / `✗ Bash`
-line. It's compact by default (reasoning hidden); `--verbose` shows the full agent narration, `--full`
-also prints the report inline, and `--no-color` drops ANSI (`NO_COLOR` / `FORCE_COLOR` are honored).
-The complete narration + tool I/O is always saved to a per-worker `transcript.md`, and at the end CW
-prints a **compact findings table** (id / severity / classification) with the report path and the run
-dir. It's vendor-neutral — CW renders this itself for any agent backend (Claude / Codex / Gemini /
-OpenCode) — and with `--json` stdout stays pure data (all the chrome goes to stderr, on a TTY only).
+While it runs you get a **calm, Claude-Code-style live view** — a compact rolling window that updates
+in place instead of an endless wall:
+
+```text
+● Read(execution-backend.ts)
+  ⎿ 910 lines
+● Grep(spawnSync)
+  ⎿ 17 matches
+✶ Searching worker-isolation.ts… (3s)
+```
+
+Each tool folds to a `● ToolName(arg)` line with a dim `⎿` result summary; older steps fold away (the
+window stays a few rows) and the worker collapses to one line when done. It's compact by default
+(reasoning hidden); `--verbose` shows the full agent narration, `--full` also prints the report inline,
+and `--no-color` drops ANSI (`NO_COLOR` / `FORCE_COLOR` are honored). The complete narration + tool I/O
+is always saved to a per-worker `transcript.md`, and at the end CW prints a **compact findings table**
+(id / severity / classification) with the report path and the run dir. It's vendor-neutral — CW renders
+this itself for any agent backend (Claude / Codex / Gemini / OpenCode), with the `⎿` result lines on
+Claude today — and with `--json` stdout stays pure data (all the chrome goes to stderr, on a TTY only).
 
 The command prints JSON that includes a `runId`, status, worker counts, and a
 `reportPath`.

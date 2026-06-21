@@ -23,8 +23,9 @@ Start here:
 CW provides mechanisms for:
 
 - reviewing any repository — a local folder (`-dir`) or a remote URL (`--link`, git host or archive),
-- showing a calm, Claude-Code-style live view as the agent works (in-place spinner + folding `✓/✗` tool
-  lines, a saved per-worker `transcript.md`, and a compact findings summary), while stdout stays byte-exact,
+- showing a calm, Claude-Code-style live view as the agent works (a rolling window of `● ToolName(arg)`
+  lines with `⎿` result summaries + a `✶` thinking line, a saved per-worker `transcript.md`, and a
+  compact findings summary), while stdout stays byte-exact,
 - planning workflow apps,
 - dispatching isolated workers,
 - delegating each worker to an external agent,
