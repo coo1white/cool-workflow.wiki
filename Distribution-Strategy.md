@@ -5,6 +5,16 @@
 > dependencies, `dist/` committed, bins `cw` / `cool-workflow`, MCP server at
 > `dist/mcp-server.js`. `npm i -g cool-workflow` or `npx cool-workflow …`. The npm
 > registry is now the primary front door alongside the per-vendor plugin manifests.
+>
+> **Shipped (Homebrew)**: a `brew install` channel that uses only this one repo —
+> no separate `homebrew-cool-workflow` tap repo. The formula `Formula/cool-workflow.rb`
+> lives at the repo root; users tap it by URL:
+> `brew tap coo1white/cool-workflow https://github.com/coo1white/cool-workflow`
+> then `brew install coo1white/cool-workflow/cool-workflow`. It pins its source
+> with `url …git, tag: "v<version>"`, so the git tag is the integrity pin — no
+> sha256 and no post-publish checksum step. Homebrew reads the version from the
+> tag, so the tag is the one version surface, auto-bumped by `bump-version.js`
+> and gated by `version:sync`.
 
 Cool Workflow should be MCP-first, CLI-backed, skill-packaged, and
 runtime-compatible.

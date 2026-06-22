@@ -8,6 +8,32 @@
 
 The tamper-evidence demo does not need an agent, API key, or cloned repo.
 
+## Install
+
+`npx cool-workflow …` needs no install. To put `cw` on your PATH, pick one:
+
+**npm**
+
+```bash
+npm install -g cool-workflow
+```
+
+**Homebrew** — one tap of this repo; there is no separate `homebrew-*` tap repo:
+
+```bash
+brew tap coo1white/cool-workflow https://github.com/coo1white/cool-workflow
+brew install coo1white/cool-workflow/cool-workflow
+cw version   # prints the installed release
+```
+
+Upgrade later with `brew update && brew upgrade cool-workflow`. The formula
+pins its source to the matching git tag, so `brew install` works without a new
+release and needs no checksum step.
+
+> If you also have an npm-global `cw`, the one earlier in your PATH wins when you
+> type `cw`. To run the Homebrew build for sure, use its full path:
+> `"$(brew --prefix)/bin/cw" version`.
+
 ## 1. Prove The Integrity Demo
 
 ```bash

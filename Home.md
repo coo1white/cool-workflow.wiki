@@ -10,8 +10,14 @@ itself.
 ## Quick Start
 
 ```bash
-npm install -g cool-workflow
+npm install -g cool-workflow            # or: brew install coo1white/cool-workflow/cool-workflow
 cw -q "What are the main risks here?"
+```
+
+Homebrew users tap this repo first (there is no separate `homebrew-*` repo):
+
+```bash
+brew tap coo1white/cool-workflow https://github.com/coo1white/cool-workflow
 ```
 
 One command. CW auto-detects your repo and agent. Live streaming output included.
