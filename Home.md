@@ -1,76 +1,51 @@
 # Cool Workflow Wiki
 
-**Get a saved, cited report from your AI agent — not a chat message you lose.** The
-agent signs its findings (ed25519); anyone can verify them offline with only the
-public key. CW delegates the model work and keeps the books — it never runs a model
-itself.
+**Get a saved, cited report from your AI agent — not a chat message you lose.**
 
-![Your AI report, already proven — cw demo tamper forges a signed report three ways and catches every one offline with only the public key](assets/cw-hero.svg)
+Cool Workflow (CW) is an auditable workflow control-plane for AI coding agents. Point it at a repo or
+a folder of docs and it plans the work, delegates each task to *your* agent, records and verifies every
+result, and writes a report where every claim is cited to a `file:line` — all as durable `.cw/` state
+on your own disk.
 
-## Quick Start
+CW never runs the model itself. **The model is fuel; CW is the black-box recorder.** Your agent spends
+the tokens; CW keeps the books.
 
-```bash
-npm install -g cool-workflow            # or: brew install coo1white/cool-workflow/cool-workflow
-cw -q "What are the main risks here?"
-```
+## New here? Start with these
 
-Homebrew users tap this repo first (there is no separate `homebrew-*` repo):
+| Page | Use it for |
+| --- | --- |
+| **[Getting Started](Getting-Started)** | Install, run the 30-second tamper proof, and produce your first cited report. |
+| **[Mental Model](Mental-Model)** | *Why* CW is built the way it is — the four commitments, and when it's worth it. |
+| **[Glossary](Glossary)** | Every core term in one place: run, evidence, topology, verifier gate, and more. |
+| **[Quickstart](Quickstart)** | The fast command reference once you know the shape. |
 
-```bash
-brew tap coo1white/cool-workflow https://github.com/coo1white/cool-workflow
-```
+## Go deeper
 
-One command. CW auto-detects your repo and agent. Live streaming output included.
+| Page | Use it for |
+| --- | --- |
+| [Workflow Apps](Workflow-Apps) | Choose between the shipped apps and inspect app contracts. |
+| [Architecture](Architecture) | The runtime boundary, state files, verifier gate, and MCP surface. |
+| [Trust And Audit](Trust-And-Audit) | What telemetry, audit verification, and the trust limits actually prove. |
+| [Recovery And Restore](Recovery-And-Restore) | Resume, export, inspect, import, verify, and rerun durable runs. |
+| [Commands or API](Commands-or-API) | The stable CLI shapes and MCP entry points. |
+| [MCP And Manifests](MCP-And-Manifests) | Generated vendor manifests and CLI ↔ MCP parity. |
+| [Operations](Operations) | Verify, restore, regenerate manifests, and run release checks. |
+| [FAQ](FAQ) | Trust limits, agent setup, reports, and failure behavior. |
 
-**Pick an agent:**
+## What CW does
 
-```bash
-cw -q "..." -claude      # Claude
-cw -q "..." -codex       # Codex
-cw -q "..." -deepseek    # DeepSeek
-```
+- plans workflow apps into phases and tasks,
+- dispatches isolated workers,
+- **delegates each worker to an external agent** — it embeds no model SDK and holds no credentials,
+- accepts and **verifies** `result.md` envelopes,
+- records audit and telemetry ledgers (tamper-evident, ed25519),
+- commits only verified state, and
+- generates a cited report from the durable run record.
 
-**Review any repo — local folder or a URL** (no `cd` needed):
+When evidence, dependencies, or rationale are missing, CW does not invent success — it stops at a
+visible `unexplained` / `blocked` state. See the **[Mental Model](Mental-Model)** for why.
 
-```bash
-cw -q "What are the risks?" -dir /path/to/project              # a local folder, from anywhere
-cw -q "What are the risks?" --link https://github.com/owner/repo   # clone + review a remote repo
-```
+---
 
-`--link` works with any git host (GitHub/GitLab/Bitbucket/ssh) and with downloadable
-archives (`.tar.gz`/`.zip`). The report records `Source: <url>@<commit>` and a
-tamper-evident audit event; `cw clones list`/`gc` manage the cached checkouts.
-
-## Commands
-
-| Command | Does |
-|---|---|
-| `cw -q "question" [-claude\|-codex\|-deepseek]` | Full auto architecture review |
-| `cw -q "…" -dir PATH` | Review a local folder from any directory |
-| `cw -q "…" --link <url>` | Review a remote repo by URL (git host or archive) |
-| `cw clones list` / `cw clones gc` | Inspect / reclaim the cached remote checkouts |
-| `cw version` | Show version |
-| `cw update` | Update to latest release |
-| `cw doctor` | Check setup |
-| `cw fix` | Show fix commands |
-| `cw demo tamper` | Prove the tamper checks in 30s (no agent needed) |
-| `cw -q "…" --bundle` | Seal the run into one portable, verifiable file |
-| `cw report verify-bundle <file>` | Check a report offline — signed findings present + unaltered |
-| `cw run <app> --drive --incremental` | Re-run fast — reuse every unchanged step |
-
-## How It Works
-
-CW is a TypeScript control-plane with zero runtime deps. It delegates work to YOUR
-AI agent — it never runs a model itself. Every step is saved, hash-chained, and
-tamper-evident, and the agent's signed findings can be re-verified offline with
-only the public key.
-
-```text
-ask simple -> run simple -> verify simple -> resume simple
-```
-
-## Learn More
-
-- [README](https://github.com/coo1white/cool-workflow#readme)
-- [npm](https://www.npmjs.com/package/cool-workflow)
-- [Issues](https://github.com/coo1white/cool-workflow/issues)
+*This Wiki summarizes current repository evidence rather than introducing new public claims. The root
+README remains the official first-run page.*
