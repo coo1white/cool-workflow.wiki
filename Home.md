@@ -1,5 +1,7 @@
 # Cool Workflow Wiki
 
+![Cool Workflow — your AI report, already proven. Point your agent at any repo or folder and get a saved, cited report you can re-verify offline.](assets/cw-hero.png)
+
 **Get a saved, cited report from your AI agent — not a chat message you lose.**
 
 Cool Workflow (CW) is an auditable workflow control-plane for AI coding agents. Point it at a repo or
