@@ -184,6 +184,38 @@ in severity order, each with a test that fails before the change and
 passes after it. When they land, this page gets a closing note, the
 same way the release-trust audit got its #443–#449 line.
 
+## Closing note — the fixes landed (PRs #450–#463)
+
+The whole set is in. The 24 findings became **14 PRs**, and 23 of the
+24 are now fixed and merged to `main`; one is a tracked follow-up. All
+four P1s landed: the telemetry ledger lock (#454), the child-process
+termination fix (#457), the drive-round mutex (#460), and the release
+resume re-push (#462).
+
+The run itself is a small case study in the method:
+
+- **Two fan-outs, then a babysit loop.** One workflow put 14 fixers
+  in 14 isolated worktrees — test-first, fix, build, PR — each paired
+  with an adversarial reviewer. A second workflow rebased and
+  fixed-forward. Then a loop merged them as CI went green.
+- **The reviewer earned its keep three times.** It caught a *new*
+  regression a fixer introduced (a `detached` spawn that would have
+  stopped Ctrl-C from reaching a worker — the one finding held back
+  as a follow-up), a normal-path output change that broke a
+  conformance case, and a crash-on-bad-input that a first fix left on
+  the wrong code path. None of these would have failed the fixer's
+  own tests; only a second, skeptical pass found them.
+- **The bookkeeping files serialised the merges.** Two append-only
+  files (`ITERATION_LOG.md`, the project index) meant every merge
+  re-conflicted the rest, so the PRs landed one at a time with a
+  rebase between each — a `merge=union` rule and a regen step made
+  that mechanical.
+
+The lesson under the lessons: an audit is only done when the map is
+walked. Finding two dozen real defects was the cheap half; landing
+them without breaking the byte-for-byte contract the project promises
+was the rest of the work.
+
 ---
 
 *See also: [Origin Story](Origin-Story) for how CW started,
