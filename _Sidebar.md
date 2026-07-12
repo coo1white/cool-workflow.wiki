@@ -19,6 +19,13 @@
 - [Operations](Operations)
 - [FAQ](FAQ)
 
+**Stories**
+
+- [Origin Story](Origin-Story)
+- [The Car Metaphor](The-Car-Metaphor)
+- [Manifesto: Agents Need FreeBSD](Manifesto:-Agents-Need-FreeBSD)
+- [Side Story: One Frame, Five Lenses](Side-Story:-One-Frame,-Five-Lenses)
+
 **Source docs**
 
 - [Root README](https://github.com/coo1white/cool-workflow/blob/main/README.md)
