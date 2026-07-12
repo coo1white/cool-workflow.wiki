@@ -184,13 +184,22 @@ in severity order, each with a test that fails before the change and
 passes after it. When they land, this page gets a closing note, the
 same way the release-trust audit got its #443–#449 line.
 
-## Closing note — the fixes landed (PRs #450–#463)
+## Closing note — the fixes landed (PRs #450–#464)
 
-The whole set is in. The 24 findings became **14 PRs**, and 23 of the
-24 are now fixed and merged to `main`; one is a tracked follow-up. All
-four P1s landed: the telemetry ledger lock (#454), the child-process
-termination fix (#457), the drive-round mutex (#460), and the release
-resume re-push (#462).
+The whole set is in. The 24 findings became **15 PRs, all merged** to
+`main` — **24 of 24 fixed**. All four P1s landed: the telemetry ledger
+lock (#454), the child-process termination fix (#457), the drive-round
+mutex (#460), and the release resume re-push (#462).
+
+The one finding held back — an agent timeout leaving its vendor CLI
+running as an orphan — came back as its own follow-up (#464). The
+first attempt at it had used a `detached` spawn that would have stopped
+Ctrl-C from reaching the worker; the redo instead has cw record each
+vendor's PID and reap it on a timeout, so the wrapper stays in cw's
+process group and Ctrl-C still works. The adversarial reviewer bit
+once more here too: it passed the design but caught that one of the
+four shipped vendor wrappers had been missed — so the reaper now has a
+test that fails if any future vendor is added without it.
 
 The run itself is a small case study in the method:
 
@@ -198,13 +207,14 @@ The run itself is a small case study in the method:
   in 14 isolated worktrees — test-first, fix, build, PR — each paired
   with an adversarial reviewer. A second workflow rebased and
   fixed-forward. Then a loop merged them as CI went green.
-- **The reviewer earned its keep three times.** It caught a *new*
+- **The reviewer earned its keep four times.** It caught a *new*
   regression a fixer introduced (a `detached` spawn that would have
-  stopped Ctrl-C from reaching a worker — the one finding held back
-  as a follow-up), a normal-path output change that broke a
-  conformance case, and a crash-on-bad-input that a first fix left on
-  the wrong code path. None of these would have failed the fixer's
-  own tests; only a second, skeptical pass found them.
+  stopped Ctrl-C from reaching a worker), a normal-path output change
+  that broke a conformance case, a crash-on-bad-input that a first fix
+  left on the wrong code path, and — in the follow-up — a vendor
+  wrapper that had been missed so a whole class of agent still leaked.
+  None of these would have failed the fixer's own tests; only a
+  second, skeptical pass found them.
 - **The bookkeeping files serialised the merges.** Two append-only
   files (`ITERATION_LOG.md`, the project index) meant every merge
   re-conflicted the rest, so the PRs landed one at a time with a
