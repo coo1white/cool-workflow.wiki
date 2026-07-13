@@ -51,6 +51,7 @@ CW auto-detects the current repo and the first agent on your `PATH`. Pin a speci
 
 ```bash
 cw -q "What are the security risks?" -claude     # or -codex / -gemini / -deepseek
+# (the -gemini and -deepseek flags go through opencode — install opencode and sign its provider in)
 ```
 
 As it runs you'll see a calm, Claude-Code-style **live view** — a compact rolling window of tool calls

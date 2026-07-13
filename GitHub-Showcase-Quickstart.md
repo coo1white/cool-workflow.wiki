@@ -93,7 +93,8 @@ window stays a few rows) and the worker collapses to one line when done. It's co
 and `--no-color` drops ANSI (`NO_COLOR` / `FORCE_COLOR` are honored). The complete narration + tool I/O
 is always saved to a per-worker `transcript.md`, and at the end CW prints a **compact findings table**
 (id / severity / classification) with the report path and the run dir. It's vendor-neutral — CW renders
-this itself for any agent backend (Claude / Codex / Gemini / OpenCode), with the `⎿` result lines on
+this itself for any agent backend (Claude / Codex / Gemini / DeepSeek — the last two ride on
+opencode), with the `⎿` result lines on
 Claude today — and with `--json` stdout stays pure data (all the chrome goes to stderr, on a TTY only).
 
 The command prints JSON that includes a `runId`, status, worker counts, and a
