@@ -31,7 +31,7 @@ The Workbench computes, decides, and stores nothing the CLI/MCP cannot already p
 
 ## 2. No hidden dashboard database
 
-CW's README promises there is "no hidden dashboard database." The Workbench upholds that promise by holding ZERO authoritative state: it persists nothing — no Workbench store, cache, or schema; every response is re-derived on demand from disk, and refresh re-reads `.cw/`; delete the host process and nothing is lost — the data IS the files. It forks no run/state schema. The view models in `src/types.ts` (`WorkbenchRunView`, `WorkbenchPanel`, `WorkbenchServeDescriptor`) are DERIVED projections that embed existing payloads, never copies of them.
+CW's README promises there is "no hidden dashboard database." The Workbench upholds that promise by holding ZERO authoritative state: it persists nothing — no Workbench store, cache, or schema; every response is re-derived on demand from disk, and refresh re-reads `.cw/`; delete the host process and nothing is lost — the data IS the files. It forks no run/state schema. The view models in `src/shell/workbench.ts` (`WorkbenchRunView`, `WorkbenchPanel`, `WorkbenchServeDescriptor`) are DERIVED projections that embed existing payloads, never copies of them.
 
 ## 3. The five panels
 
@@ -60,7 +60,7 @@ cw workbench view <run-id> [--json]                          # five-panel Workbe
 cw workbench serve [--port N] [--scope repo|home] [--once|--json]
 ```
 
-`cw workbench serve` with `--once`/`--json` prints the serve descriptor (bind host/port, scope, routes) and exits without starting a server; the default starts the localhost host (like `schedule daemon`). The MCP tools `cw_workbench_view` and `cw_workbench_serve` mirror these: `cw_workbench_view` returns the same view as the CLI `--json`; `cw_workbench_serve` returns the descriptor only — an MCP stdio host cannot start a blocking server. That single side-effect difference is the declared, documented payload divergence recorded in `src/capability-registry.ts`; the descriptor payload itself is identical across surfaces.
+`cw workbench serve` with `--once`/`--json` prints the serve descriptor (bind host/port, scope, routes) and exits without starting a server; the default starts the localhost host (like `schedule daemon`). The MCP tools `cw_workbench_view` and `cw_workbench_serve` mirror these: `cw_workbench_view` returns the same view as the CLI `--json`; `cw_workbench_serve` returns the descriptor only — an MCP stdio host cannot start a blocking server. That single side-effect difference is the declared, documented payload divergence recorded in `src/wiring/capability-table/reporting.ts`; the descriptor payload itself is identical across surfaces.
 
 The read-only HTTP routes the host serves:
 

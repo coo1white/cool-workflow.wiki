@@ -21,7 +21,7 @@ intake. The verdict is recorded as `attested` / `unattested` / `absent` — surf
 loudly, never silently averaged. CW only ever holds the public half
 (`CW_AGENT_ATTEST_PUBKEY` / agent `attestPublicKey`).
 
-- `signTelemetry()` / `verifyTelemetryAttestation()` in `telemetry-attestation.ts`.
+- `signTelemetry()` / `verifyTelemetryAttestation()` in `src/core/trust/telemetry-attestation.ts`.
 - The signature binds the **promptDigest**, so a signature cannot be replayed onto
   a different task or run.
 - When the executor also signs `sha256(result)`, the signature binds the **finding**

@@ -25,7 +25,7 @@ Deterministic: inject now, no jitter.
 `SchedulingPolicy` is a plain, diffable file (`$CW_HOME/registry/
 scheduling-policy.json`) with conservative fail-closed defaults (`maxConcurrent 1`,
 `maxAttempts 3`, `leaseTtlMs 300000`, exponential backoff capped at 60s, no
-jitter). The core (`src/scheduling.ts`) is pure — every function takes an injected
+jitter). The core (`src/shell/scheduling-io.ts`) is pure — every function takes an injected
 `now`, reuses `compareQueue`, and operates on the existing `RunQueueEntry[]`. "CW
 records readiness/order/leases; the host still executes the workers."
 

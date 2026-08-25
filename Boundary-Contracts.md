@@ -12,7 +12,7 @@ When present, the accepted result is validated against it at intake; a mismatch
 **throws → the drive parks the hop** (fail-closed, consistent with the existing
 evidence/finding checks). No schema declared ⇒ no check (opt-in by declaration).
 
-The validator (`schema-validate.ts`) is a **dependency-free** structural subset —
+The validator (`src/core/state/schema-validate.ts`) is a **dependency-free** structural subset —
 `type` (incl. `integer`/`null`/type-arrays), `enum`, `const`, `required`,
 `properties` (nested), `additionalProperties: false`, `items`. Unsupported JSON
 Schema keywords (`$ref`, `allOf`, `pattern`, formats) are **ignored, never falsely
@@ -38,7 +38,7 @@ This fail-closed `limits.tokenBudget` cap is also the absolute backstop for budg
 
 The red line — CW receives only structured **data** from the executor, never a
 callable that could reach a raw model API — is no longer just enforced by review
-and a source-text smoke. `types/boundary.ts` welds it: `OneWayData<T>` recursively
+and a source-text smoke. `src/core/types/boundary.ts` welds it: `OneWayData<T>` recursively
 maps a type to itself iff it is plain data, poisoning any function type to
 `never`. `AssertTrue<IsOneWayData<…>>` pins `ExecutionResultEnvelope`,
 `ResultEnvelope`, and `UsageRecord` — **adding a callable to any of them breaks

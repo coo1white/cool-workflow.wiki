@@ -115,7 +115,7 @@ Selection parallels `--sandbox`:
 ```
 
 `backend list|show|probe` and the `--backend` flag are declared once in
-`src/capability-registry.ts`, so the CLI and MCP render one data source and pass
+`src/core/capability-data.ts`, so the CLI and MCP render one data source and pass
 the v0.1.27 CLI ↔ MCP parity gate automatically. Selection is recorded in run
 state and surfaced in the v0.1.28 registry's `backends` field.
 

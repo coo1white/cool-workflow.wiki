@@ -15,8 +15,9 @@ npx cool-workflow demo tamper
 ```
 
 Expected result: stdout ends with a `VERDICT: tamper-evidence holds` line. The
-demo builds a signed telemetry ledger, edits it in two different ways, and shows
-both edits being detected offline.
+demo builds a signed telemetry ledger, edits it in three different ways
+(the ledger, the signature, and the result), and shows all three edits
+being detected offline.
 
 For a scriptable proof payload:
 

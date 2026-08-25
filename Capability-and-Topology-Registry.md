@@ -15,7 +15,7 @@ rows / the entries). Fail-closed on unknown ids.
 ### One declared table
 
 Every runtime capability is one row in a single declarative table —
-`BUILTIN_CAPABILITIES: CapabilityDescriptor[]` in `src/capability-registry.ts`.
+`CAPABILITY_REGISTRY: CapabilityDescriptor[]` in `src/core/capability-data.ts`.
 There is no runtime "register a handler" step for capabilities and no per-surface
 wiring: the table is the mechanism, and the CLI command plus the MCP tool are two
 renderings of the same row.
@@ -39,11 +39,11 @@ Add one row to the table. The row names the shared core `entry` both surfaces
 route through, plus its `cli` and `mcp` bindings:
 
 ```typescript
-// src/capability-registry.ts — BUILTIN_CAPABILITIES
+// src/core/capability-data.ts — CAPABILITY_REGISTRY
 {
   capability: "my.new.tool",
   summary: "Does something.",
-  entry: "myNewTool",            // a shared core entry in capability-core.ts
+  entry: "myNewTool",            // a shared core entry in a src/wiring/capability-table/ slice
   surface: "both",
   cli: { path: ["my", "new-tool"], jsonMode: "default" },
   mcp: { tool: "cw_my_new_tool" },
@@ -73,7 +73,7 @@ MCP: cw_my_new_tool
 
 ### Why one table
 
-- One source of truth: 199 capabilities, 186 MCP tools, each declared once.
+- One source of truth: 241 capabilities, 198 MCP tools, each declared once.
 - Both surfaces run the row's single shared `entry` — no logic is stranded in
   `cli.ts` or `mcp-server.ts`.
 - The parity gate fails closed on any drift: a peer present on one surface but
@@ -173,15 +173,15 @@ Now it checks `role.count`:
 
 ## Key Design Decisions
 
-1. **Mechanism over policy, per layer.** Capabilities are a static declared table (`BUILTIN_CAPABILITIES`, read at build/check time — no `register()` at runtime). The topology registry is the open runtime Map — a `Map<string, MultiAgentTopologyDefinition>` with `registerTopology()` and `getTopologyDefinition()`. No DI container, no lazy loading.
+1. **Mechanism over policy, per layer.** Capabilities are a static declared table (`CAPABILITY_REGISTRY`, read at build/check time — no `register()` at runtime). The topology registry is the open runtime Map — a `Map<string, MultiAgentTopologyDefinition>` with `registerTopology()` and `getTopologyDefinition()`. No DI container, no lazy loading.
 
 2. **Policy is declaration at import time.** What exists is what was registered when modules loaded. No runtime config file that can silently change behavior.
 
 3. **Fail closed.** Unknown capability id → `CapabilityError("not-found")`. Unknown topology id → validation error `"unknown-topology"`. Never silent fallback.
 
-4. **One source of truth.** All 199 capabilities and 3 official topologies are declared once. (v0.1.53 also shipped a dynamic *capability* dispatcher meant to route handlers at runtime; it had zero call sites and was removed as dead code in v0.1.81 (#131). Capabilities are declared, not runtime-dispatched.)
+4. **One source of truth.** All 241 capabilities and 3 official topologies are declared once. (v0.1.53 also shipped a dynamic *capability* dispatcher meant to route handlers at runtime; it had zero call sites and was removed as dead code in v0.1.81 (#131). Capabilities are declared, not runtime-dispatched.)
 
-5. **Single import surface.** `capability-registry.ts` is the one place the declared capability table and its parity helpers live; `cli.ts` and `mcp-server.ts` are validated against it. Consumers import from one place.
+5. **Single import surface.** `src/core/capability-data.ts` is the one place the declared capability rows live, assembled into the table by `src/core/capability-table.ts`; `cli.ts` and `mcp-server.ts` are validated against it. Consumers import from one place.
 
 ## See Also
 

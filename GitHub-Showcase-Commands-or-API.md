@@ -3,8 +3,8 @@
 CW exposes the same runtime through CLI commands and MCP tools. Use `--json` or
 `--format json` when scripting a CLI command.
 
-Use `cw help` for the built-in help text. The CLI does not currently implement a
-top-level `cw --help` flag.
+Use `cw help`, the top-level `cw --help` / `cw -h` flags, or `cw <command>
+--help` for help on one command.
 
 ## Entry Points
 

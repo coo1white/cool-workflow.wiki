@@ -21,9 +21,9 @@ Fail closed on drift.
 
 ## The Borrowed Idea: Mechanism vs Policy
 
-CW follows a base-system discipline that separates mechanism from policy. The mechanism is the capability registry at `src/capability-registry.ts` (compiled to `dist/capability-registry.js`) — the single source of truth. Every capability declares one shared core `entry` — the mechanism both surfaces route through — plus its CLI command, its MCP tool, the surface it lives on, and whether its payload is identical across surfaces.
+CW follows a base-system discipline that separates mechanism from policy. The mechanism is the capability registry at `src/core/capability-table.ts` (compiled to `dist/core/capability-table.js`) — the single source of truth. Every capability declares one shared core `entry` — the mechanism both surfaces route through — plus its CLI command, its MCP tool, the surface it lives on, and whether its payload is identical across surfaces.
 
-No business logic is stranded in `cli.ts` or `mcp-server.ts`. Composite capabilities live in `src/capability-core.ts` (`planSummary`, `appRun`, `sandboxChoose`, `commitEnvelope`), so both surfaces call the same core entry and differ only in how they render its result. The CLI renders for a human; the MCP tool renders for a machine; neither owns the logic.
+No business logic is stranded in `cli.ts` or `mcp-server.ts`. Composite capabilities live in `src/shell/pipeline-cli.ts` and `src/shell/app-run-cli.ts` (`planSummary`, `appRun`, `sandboxChoose`, `commitEnvelope`), so both surfaces call the same core entry and differ only in how they render its result. The CLI renders for a human; the MCP tool renders for a machine; neither owns the logic.
 
 A new runtime capability is added once, in the registry, against one core entry. The CLI command and the MCP tool are then two policies over that one mechanism — which is exactly what the parity gate checks.
 
@@ -34,7 +34,7 @@ one core entry -> CLI rendering (human)
 
 ## 1. One Source, Two Renderings
 
-The capability registry is the single source of truth, not two lists kept in sync by hand. The parity matrix — one row per capability showing its CLI command, MCP tool, shared core entry, surface, and payload relationship — is derived from the live registry, not authored. The matrix is machine-complete by design: 199 capabilities, 186 MCP tools.
+The capability registry is the single source of truth, not two lists kept in sync by hand. The parity matrix — one row per capability showing its CLI command, MCP tool, shared core entry, surface, and payload relationship — is derived from the live registry, not authored. The matrix is machine-complete by design: 241 capabilities, 198 MCP tools.
 
 ## 2. The Human Contract and the Machine Contract Do Not Interfere
 
@@ -85,12 +85,14 @@ Later capabilities follow the same rule. `cw run --drive --incremental` (increme
 
 ## How A Capability Is Added
 
-A new runtime capability is added once, as one row in the declarative
-`BUILTIN_CAPABILITIES: CapabilityDescriptor[]` table in `src/capability-registry.ts`.
-The row names ONE shared core `entry` (the single source both surfaces route through)
-plus its `cli` and `mcp` bindings. Both front doors read that one table; the parity
-gate fails closed on any drift between them. There is no separate per-surface
-registration step — the table is the mechanism, and the two renderings are policy.
+A new runtime capability is added once, as one row in the declarative capability
+table (`CAPABILITY_REGISTRY`, assembled in `src/core/capability-table.ts` from
+the slices under `src/wiring/capability-table/`, with the row data itself in
+`src/core/capability-data.ts`). The row names ONE shared core `entry` (the
+single source both surfaces route through) plus its `cli` and `mcp` bindings.
+Both front doors read that one table; the parity gate fails closed on any drift
+between them. There is no separate per-surface registration step — the table is
+the mechanism, and the two renderings are policy.
 
 ## See Also
 

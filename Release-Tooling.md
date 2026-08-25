@@ -1,6 +1,6 @@
 # Release Tooling (v0.1.33)
 
-> The mechanical part of cutting a tag becomes three deterministic scripts plus a de-duplicated release gate; the kernel runtime is untouched. Shipped in v0.1.33. Repo doc: `docs/release-tooling.7.md`.
+> The mechanical part of cutting a tag becomes three deterministic scripts plus a de-duplicated release gate; the kernel runtime is untouched. Shipped in v0.1.33. Repo doc: `plugins/cool-workflow/docs/release-tooling.7.md`.
 
 The design mantra for this layer:
 
@@ -24,7 +24,7 @@ bump:version  ->  new:feature  ->  forward-ref  ->  de-duplicated release:check
 
 ## 1. One Version Source, Many Derived Surfaces
 
-`bump:version` (`node scripts/bump-version.js <new-version>`, e.g. `npm run bump:version -- 0.1.33`) rewrites every STRUCTURED version surface from a single source, `package.json`: `package.json`, `package-lock.json`, `src/version.ts`, `manifest/plugin.manifest.json` (then `gen:manifests` propagates to the vendor manifests), every `apps/*/app.json` (top-level `version` only, never `compatibility.minVersion`), and the scripts/tests that hard-code the current version as a current-version reference. It then rebuilds `dist/`, runs `version:sync`, and reports the remaining prose-doc surfaces.
+`bump:version` (`node scripts/bump-version.js <new-version>`, e.g. `npm run bump:version -- 0.1.33`) rewrites every STRUCTURED version surface from a single source, `package.json`: `package.json`, `package-lock.json`, `src/core/version.ts`, `manifest/plugin.manifest.json` (then `gen:manifests` propagates to the vendor manifests), every `apps/*/app.json` (top-level `version` only, never `compatibility.minVersion`), and the scripts/tests that hard-code the current version as a current-version reference. It then rebuilds `dist/`, runs `version:sync`, and reports the remaining prose-doc surfaces.
 
 ## 2. Targeted Replace Preserves History
 
@@ -36,7 +36,7 @@ The version string is swapped with a TARGETED `old -> new` replace, so historica
 
 ## 4. Scaffold the Per-Tag Boilerplate
 
-`new:feature` (`node scripts/new-feature.js <slug> "<Title>" ["summary"]`) scaffolds the per-tag boilerplate: the `docs/<slug>.7.md` skeleton, a runnable `test/<slug>-smoke.js` stub, and a `CHANGELOG` entry. It then PRINTS the exact gate-file edits — capability registry, `version:sync` assertions, the `docs presence` list, the `npm test` chain.
+`new:feature` (`node scripts/new-feature.js <slug> "<Title>" ["summary"]`) scaffolds the per-tag boilerplate: the `docs/<slug>.7.md` skeleton and a runnable `test/<slug>-smoke.js` stub. It then PRINTS the exact gate-file edits — capability registry, `version:sync` assertions, the `docs presence` list, the `npm test` chain.
 
 ## 5. Print Gate Edits, Never Auto-Edit Them
 

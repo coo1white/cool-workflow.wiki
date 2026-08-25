@@ -70,7 +70,7 @@ A `comment` appends a `CommentRecord` to a durable target with an actor, a threa
 
 ## 7. One Source, Every Surface
 
-Each collaboration verb is declared once in `src/capability-registry.ts`, so `cw <cmd> --json` is schema-identical to `cw_<cmd>` and passes the parity gate. The read-only `review status` and `comment list` are byte-for-byte identical across CLI and MCP (the payload-identity probe strips only ISO timestamps; the only now-derived field in a review report is `generatedAt`). The v0.1.30 Workbench renders the review timeline and per-target approval state read-only as a sixth panel, embedding the `review status` payload verbatim. The v0.1.31 metrics report adds derived approval-rate, time-to-approval, handoff-count, and reviewer-count, all from recorded timestamps — deterministic over a fixed snapshot.
+Each collaboration verb is declared once in `src/core/capability-data.ts`, so `cw <cmd> --json` is schema-identical to `cw_<cmd>` and passes the parity gate. The read-only `review status` and `comment list` are byte-for-byte identical across CLI and MCP (the payload-identity probe strips only ISO timestamps; the only now-derived field in a review report is `generatedAt`). The v0.1.30 Workbench renders the review timeline and per-target approval state read-only as a sixth panel, embedding the `review status` payload verbatim. The v0.1.31 metrics report adds derived approval-rate, time-to-approval, handoff-count, and reviewer-count, all from recorded timestamps — deterministic over a fixed snapshot.
 
 ## Backward Compatible by Construction
 

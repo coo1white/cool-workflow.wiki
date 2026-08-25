@@ -80,7 +80,7 @@ History is append-only. Resume continues a run, rerun creates a NEW linked run, 
 
 ## 7. One Selection, Two Surfaces
 
-Every command is declared once in the v0.1.28 capability registry (`src/capability-registry.ts`) and rendered on both surfaces, so `cw <cmd> --json` is schema-identical to the matching `cw_<tool>` result and the pair passes `npm run parity:check`:
+Every command is declared once in the v0.1.28 capability registry (`src/core/capability-data.ts`) and rendered on both surfaces, so `cw <cmd> --json` is schema-identical to the matching `cw_<tool>` result and the pair passes `npm run parity:check`:
 
 ```text
 node scripts/cw.js registry refresh [--scope repo|home] [--json]

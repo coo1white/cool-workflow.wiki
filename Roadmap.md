@@ -1,6 +1,6 @@
 # Roadmap
 
-Reconciled with the current **v0.1.78** code surface (published to npm) on 2026-06-11.
+Reconciled with the current **v0.2.6** code surface (published to npm); an updated pass on 2026-08-25 checked the status marks below against the current code, without rewriting the version-by-version history.
 
 ## Workflow Orchestration — Tracks 1–3 (v0.1.77, all reviewer-gated) 🆕
 
@@ -71,7 +71,8 @@ Reconciled with the current **v0.1.78** code surface (published to npm) on 2026-
 
 - **Capability Registry**: one declarative table — `BUILTIN_CAPABILITIES:
   CapabilityDescriptor[]` — that both front doors read, so each row reaches the
-  CLI and MCP at once. 199 capabilities / 186 MCP tools, declared once and held in
+  CLI and MCP at once. 241 capabilities / 198 MCP tools as of the current code
+  (this count grows release to release), declared once and held in
   lockstep by the fail-closed `parity:check` gate.
 - **Topology Registry**: `registerTopology(definition)` — custom topologies with
   open `string` ids and data-driven `role.count` expansion. `materializedRoles()`
@@ -82,15 +83,16 @@ Reconciled with the current **v0.1.78** code surface (published to npm) on 2026-
 ## Open Follow-Ups
 
 - **Data-dependent scheduling interpreter** (Track 3, deferred): Layer 2 reading a
-
-  Partly addressed since: a bounded `loop(name, tasks, {maxRounds, until})` phase now lets a named PURE predicate read RECORDED round results (and attested-only usage) to decide whether to run another round, hard-capped at `maxRounds` — a bounded, replay-deterministic step toward data-dependent control. The full Layer-2 form (reading a previous agent's raw output to pick the NEXT dispatch) is still open.
-
   previous agent's output to decide the next dispatch, behind the one-way boundary.
+  Partly addressed since: a bounded `loop(name, tasks, {maxRounds, until})` phase now lets a named PURE predicate read RECORDED round results (and attested-only usage) to decide whether to run another round, hard-capped at `maxRounds` — a bounded, replay-deterministic step toward data-dependent control. The full Layer-2 form (reading a previous agent's raw output to pick the NEXT dispatch) is still open.
 - **Distribution / GTM**: the code is now npm-installable with a working onboarding
   and a headline demo — the current bottleneck is reach (users), not features.
-- Real container/remote/ci backend integrations beyond the contract-conformant
-  delegating drivers.
 - Deeper persisted failure-node payloads.
+
+**Shipped since this list was written:** real container/remote/ci backend
+integrations (`docker`/`podman run`, remote/CI POST-and-poll) landed in v0.1.34,
+replacing the contract-conformant stub drivers with backends that really run —
+see [[Execution Backends]] and the repo doc `plugins/cool-workflow/docs/real-execution-backends.7.md`.
 
 ## Known Boundary
 

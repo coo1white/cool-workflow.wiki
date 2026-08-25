@@ -32,9 +32,9 @@ Success = headless, no UI, repeatable Apple-model text.
 
 > **Decision gate:** if the framework refuses headless/background calls, or the ToS forbids using the on-device model as a general backend, **stop here**. This risk lives entirely on the Apple side — write no CW code until Phase A passes.
 
-## Phase B — Wire the bridge into CW (after the v0.1.38 `agent` backend lands)
+## Phase B — Wire the bridge into CW (the `agent` backend already ships this)
 
-> **Prerequisite:** today's `remote`/`ci` backends delegate **commands**, not natural-language prompts. Fulfilling an NL worker with Apple's model specifically needs the v0.1.38 `agent` backend (see [[Real Execution Backends]] and the Agent Delegation Drive that follows it). So **Phase A can be done now; Phase B waits on v0.1.38.**
+> **Prerequisite:** the `remote`/`ci` backends delegate **commands**, not natural-language prompts. Fulfilling an NL worker with Apple's model specifically needs the `agent` backend, which shipped in v0.1.38 and is part of CW today (see [[Real Execution Backends]] and the Agent Delegation Drive that followed it). So **both Phase A and Phase B can be done now.**
 
 **B1. Register the bridge as an `agent` backend** (HTTP endpoint or command template — vendor-neutral by design):
 
@@ -60,7 +60,7 @@ cw run architecture-review --drive --backend agent   # or dispatch a single work
 
 - The smallest action that proves "CW can burn Apple's free on-device fuel."
 - Puts the biggest unknown (Apple headless access) **first and in isolation.**
-- Reuses the v0.1.38 `agent` backend — zero new lock-in; **Apple is just another `backendId`.**
+- Reuses the shipped `agent` backend — zero new lock-in; **Apple is just another `backendId`.**
 
 ## What success unlocks
 

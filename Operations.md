@@ -11,8 +11,9 @@ npm run release:check
 ```
 
 `release:check` is non-destructive. It builds, type-checks, runs tests, checks
-canonical apps, golden-path behavior, CLI/MCP parity, manifest drift, and version
-surface synchronization.
+canonical apps, golden-path behavior, CLI/MCP parity, manifest drift, version
+surface synchronization, and doc citation freshness (that every file path a doc
+cites still exists in the tree).
 
 Run focused checks:
 
