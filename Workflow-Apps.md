@@ -1,8 +1,11 @@
 # Workflow Apps
 
-CW uses workflow apps as userland. The runtime owns planning, dispatch,
-verification, commits, reports, and state. An app owns the domain-specific
-inputs, phases, task prompts, evidence requirements, and sandbox hints.
+*For picking the right app for a job, and for seeing what an app is made of.*
+
+A workflow app is a packaged job — like a program that runs on CW. The
+runtime owns planning, dispatch, verification, commits, reports, and state.
+The app owns what is special to its job: the inputs, phases, task prompts,
+evidence requirements, and sandbox hints.
 
 ## Inspect Installed Apps
 
@@ -30,7 +33,7 @@ are examples or an internal proof. List them all with `cw app list`.
 
 | App | Use it when | Notes |
 | --- | --- | --- |
-| `architecture-review` | You want the full repository architecture and risk review. | 14 tasks across Map, Assess, Verify, and Verdict; readonly sandbox. |
+| `architecture-review` | You want the full repository architecture and risk review. | 14 tasks across Map, Assess, Verify, and Verdict (13 agent workers plus the Verdict artifact); readonly sandbox. |
 | `architecture-review-fast` | You want faster first results before a deeper background review. | 6 tasks; supports source-context inputs; readonly sandbox. |
 | `pr-review-fix-ci` | You want PR review and CI diagnosis. | 7 tasks; can use readonly or workspace-write profiles depending on mode. |
 | `research-synthesis` | You want evidence-backed synthesis from sources. | 6 tasks; uses readonly and locked-down profiles. |
@@ -51,7 +54,7 @@ are examples or an internal proof. List them all with `cw app list`.
 ```bash
 cw quickstart architecture-review \
   --repo /path/to/repo \
-  --question "What are the main risks?" \
+  --question "How does the deploy pipeline work?" \
   --agent-command builtin:claude
 ```
 
@@ -61,12 +64,13 @@ shorter opt-in lane:
 ```bash
 cw quickstart architecture-review-fast \
   --repo /path/to/repo \
-  --question "What are the main risks?" \
+  --question "How does the deploy pipeline work?" \
   --agent-command builtin:claude
 ```
 
-The fast app's source-context fields are app inputs. Model routing remains
-operator policy and wrapper configuration, not core runtime policy.
+The fast app's source-context fields are normal app inputs. Which model runs
+the work stays your choice, set through the operator and wrapper
+configuration — the core runtime does not decide it.
 
 ## App Contract
 
@@ -84,12 +88,21 @@ Important fields:
 | --- | --- |
 | `id` | Stable app id used by CLI and MCP. |
 | `inputs` | Declared operator inputs such as `repo` and `question`. |
-| `sandboxProfiles` | Named sandbox policy hints the app may request. |
+| `sandboxProfiles` | Named sandbox policies for the app's DELEGATED AGENT WORKERS — see below. |
 | `workflow` | Phases and tasks to plan. |
 | `compatibility` | Runtime and workflow schema constraints. |
 
 App loading fails closed on duplicate ids, invalid inputs, incompatible versions,
 bad sandbox references, and malformed phase or task definitions.
+
+`sandboxProfiles` constrains agent workers CW delegates to while driving the
+app — it does not sandbox the app's own `workflow.js`. That file runs
+in-process, as ordinary Node.js code with full host privileges, the moment
+CW loads the app (list, show, validate, plan, or run) — before any sandbox
+profile applies to anything. Only load an app whose `workflow.js` you trust.
+`cw app validate <path>` on a path outside CW's known app roots (bundled
+apps, an installed package, `CW_APPS_DIR`, or the current directory's own
+`apps/`) refuses to load it unless `CW_ALLOW_EXTERNAL_APP_CODE=1` is set.
 
 ## Related Source Docs
 

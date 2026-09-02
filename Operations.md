@@ -1,5 +1,8 @@
 # Operations
 
+*For day-to-day upkeep: local checks, agent configuration, restore, and
+release checks. Aimed at people running CW on real work.*
+
 ## Local Verification
 
 From `plugins/cool-workflow`:
@@ -10,10 +13,9 @@ npm test
 npm run release:check
 ```
 
-`release:check` is non-destructive. It builds, type-checks, runs tests, checks
-canonical apps, golden-path behavior, CLI/MCP parity, manifest drift, version
-surface synchronization, and doc citation freshness (that every file path a doc
-cites still exists in the tree).
+`release:check` changes nothing — it only checks. It builds, type-checks,
+runs tests, and checks the canonical apps, golden-path behavior, CLI/MCP
+parity, manifest drift, and that all version numbers agree.
 
 Run focused checks:
 
@@ -48,7 +50,7 @@ Generated plugin manifests and MCP configs are adapters. They should not fork
 runtime behavior.
 
 For the vendor target list and MCP parity model, see
-[MCP And Manifests](MCP-And-Manifests).
+[MCP And Manifests](MCP-And-Manifests.md).
 
 ## Agent Configuration
 
@@ -66,8 +68,9 @@ The bundled Claude wrapper used by the README quickstart is:
 --agent-command builtin:claude
 ```
 
-Model choice is policy. The recorded model is what the external agent reports
-back; CW does not overwrite it with an operator hint.
+Which model runs is your choice, not CW's. The model written into the record
+is what the outside agent reports back; CW does not overwrite it with an
+operator hint.
 
 ## Restore And Recovery
 
@@ -99,7 +102,7 @@ CW_REQUIRE_ARCHIVE_INTEGRITY=1
 That refuses archives missing the top-level integrity block before any write.
 
 For the operator flow and failure modes, see
-[Recovery And Restore](Recovery-And-Restore).
+[Recovery And Restore](Recovery-And-Restore.md).
 
 ## Workbench
 

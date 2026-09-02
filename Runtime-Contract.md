@@ -33,6 +33,8 @@ Important files and directories include:
 - `workers/`
 - `feedback/`
 - `candidates/`
+- `audit/`
+- `nodes/`
 - `commits/`
 - `multi-agent/`
 - `blackboard/`

@@ -1,12 +1,15 @@
 # Commands Or API
 
-CW exposes the same runtime through CLI commands and MCP tools. Use `--json` or
-`--format json` when scripting a CLI command.
+*A reference page: the commands you will reach for most, in one place.*
 
-This page lists the common, stable command shapes — not the whole surface. The
-full machine-complete list (241 capabilities, 198 MCP tools) is generated from the
-capability registry and lives in
+CW offers the same runtime through CLI commands and MCP tools. Use `--json`
+or `--format json` when a script needs to read a CLI command's output.
+
+This page lists the common, stable command shapes — not the whole surface.
+The full list of every capability and its MCP tool is generated straight from
+the code and lives in
 [`docs/cli-mcp-parity.7.md`](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/docs/cli-mcp-parity.7.md).
+Read the exact counts there, so this page never drifts from the code.
 
 Use `cw help`, the top-level `cw --help` / `cw -h` flags, or `cw <command>
 --help` for help on one command.
@@ -45,7 +48,7 @@ Eight apps ship in `apps/`. The five canonical lanes are `architecture-review`,
 `pdca-blackboard-loop`, `workflow-app-framework-demo`, and
 `end-to-end-golden-path`. Use `cw app list` for the live set.
 
-See [Workflow Apps](Workflow-Apps) for when to use each one.
+See [Workflow Apps](Workflow-Apps.md) for when to use each one.
 
 ## Run Commands
 
@@ -67,6 +70,7 @@ See [Workflow Apps](Workflow-Apps) for when to use each one.
 | `cw run search --scope home --text TEXT` | Search runs across registered repos. |
 | `cw run resume <run-id>` | Read-only next-action view. |
 | `cw run resume <run-id> --drive` | Continue pending work through the agent drive loop. |
+| `cw --resume --run <run-id>` | Bare form of resume; needs the cwd inside the project, or `--repo <path>`. |
 | `cw run export <run-id> --output PATH` | Write a portable run archive. |
 | `cw run inspect-archive PATH` | Check an archive without importing. |
 | `cw run import PATH --target DIR` | Restore an archive under another repo. |
@@ -80,7 +84,7 @@ See [Workflow Apps](Workflow-Apps) for when to use each one.
 | `cw telemetry verify <run-id> --pubkey <public.pem>` | Re-run ed25519 attribution checks. |
 | `cw audit verify <run-id>` | Re-prove the trust-audit hash chain. |
 
-See [Trust And Audit](Trust-And-Audit) for what these checks prove and what
+See [Trust And Audit](Trust-And-Audit.md) for what these checks prove and what
 they do not prove.
 
 ## MCP
@@ -99,4 +103,4 @@ Generated manifests are kept in sync from
 each generated MCP config and checks a JSON-RPC initialize plus `tools/list`
 round trip.
 
-See [MCP And Manifests](MCP-And-Manifests) for the generated vendor targets.
+See [MCP And Manifests](MCP-And-Manifests.md) for the generated vendor targets.
