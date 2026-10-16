@@ -85,18 +85,14 @@ cw quickstart architecture-review \
   --resume
 ```
 
-Go on with the same run:
-
-```bash
-cw quickstart architecture-review --run <run-id> --resume
-```
-
-Or, from the project's own folder (or with `--repo <path>`), the shorter
-bare flag form:
+Go on with the same run, from the project's own folder (or with
+`--repo <path>`):
 
 ```bash
 cw --resume --run <run-id>
 ```
+
+This is the one command CW itself prints wherever a run stops.
 
 You can also resume through the registry:
 
@@ -106,6 +102,10 @@ cw run resume <run-id> --drive
 
 The default `run resume` view is read-only. Adding `--drive` hands the waiting
 work to the existing agent delegation loop.
+
+A worker that stopped after its 3 tries (a "parked" worker) is run again with
+3 fresh tries on a resume, so fix the cause and resume the same run; you do
+not need a new one.
 
 ## From A Source Checkout
 

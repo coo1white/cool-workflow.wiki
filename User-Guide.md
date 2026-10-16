@@ -43,13 +43,19 @@ itself and prints the path plus one line for later:
 
 ```text
 ✓ Report: /path/to/project/.cw/runs/<run-id>/report.md
-  ✓ Status: complete — 14/14
+  ✓ Status: complete — 14/14 workers
   ✓ Report opened. Again later: cw report --open
   Try: cw report --show
 ```
 
 A full run on a small project takes some minutes. The test's second run
-used 14 workers in four stages and took about eleven minutes.
+used 14 workers in four stages and took about eleven minutes. Since then
+the Map and Assess stages run at the same time, and two later runs on a
+real repository took 259 s and 233 s. For one focused question, add
+`--fast` (6 workers in place of 14).
+
+The report opens with a `## Answer` part: the final answer and the
+evidence it points to. The full results come after it.
 
 ## If you are not inside a project
 
@@ -62,6 +68,15 @@ cw: <path> is not a git project. Run cw inside a project, or pass --repo <path>.
 Before the fix it said nothing and reviewed everything under the folder,
 including its own files, for three minutes. Now it refuses in well under a
 second and writes nothing.
+
+A `--repo` (or `-dir`) that names no folder is stopped in the same way:
+
+```text
+cw: <path> is missing: there is no such folder. Pass --repo <path> to a project folder.
+Try: cw -q "<question>" -dir <project-folder>
+```
+
+Before, CW made that folder and ran in it.
 
 ## If the run stops before the end
 

@@ -63,6 +63,14 @@ first agent on your `PATH` by itself. Want a specific agent? Add a flag:
 cw -q "What are the security risks?" -claude     # or -codex / -gemini / -deepseek / -muse
 ```
 
+A full review takes about 4 minutes on a real repo: 14 workers, with the Map
+and Assess stages run at the same time. One focused question? Add `--fast`:
+6 workers in place of 14, the same cited answer for fewer agent calls.
+
+```bash
+cw -q "How does routing work end-to-end here?" --fast
+```
+
 As it runs you get a calm **live view** — a small rolling window of the
 agent's tool calls that updates in place, in the style of Claude Code:
 
@@ -78,7 +86,7 @@ When it is done, CW opens the report in your browser by itself and prints:
 
 ```text
 ✓ Report: /path/to/project/.cw/runs/<run-id>/report.md
-  ✓ Status: complete — 6/6
+  ✓ Status: complete — 6/6 workers
   ✓ Report opened. Again later: cw report --open
   Try: cw report --show
 ```
@@ -142,7 +150,7 @@ Runs are saved, so you can stop and go on later — or move a run to another
 machine:
 
 ```bash
-cw quickstart architecture-review --run <run-id> --resume
+cw --resume --run <run-id>
 cw run export <run-id> --output run.cw-archive.json
 cw run import run.cw-archive.json --target /path/to/restored-repo
 ```
