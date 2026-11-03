@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "architecture-review-20261017T150614Z-e637ea:worker:worker-assess:maintainability-0001:failure:1",
+  "kind": "error",
+  "status": "failed",
+  "loopStage": "adjust",
+  "createdAt": "2026-10-17T15:38:11.048Z",
+  "updatedAt": "2026-10-17T15:38:11.048Z",
+  "inputs": {
+    "workerId": "worker-assess:maintainability-0001",
+    "taskId": "assess:maintainability",
+    "dispatchId": "dispatch-20261017T150614Z-0011"
+  },
+  "outputs": {},
+  "artifacts": [],
+  "evidence": [],
+  "errors": [
+    {
+      "code": "agent-delegation-parked",
+      "message": "agent hop refused: assess:maintainability: refused (delegation-failed) — agent process failed to spawn: batch delegate failed: spawnSync /home/nick/.nvm/versions/node/v24.21.0/bin/node ETIMEDOUT (attempt 3/3)",
+      "at": "2026-10-17T15:38:11.048Z",
+      "retryable": false,
+      "nodeId": "architecture-review-20261017T150614Z-e637ea:worker:worker-assess:maintainability-0001:failure:1"
+    }
+  ],
+  "parents": [
+    "architecture-review-20261017T150614Z-e637ea:task:assess:maintainability"
+  ],
+  "children": [],
+  "contractId": "cw.pipeline.default",
+  "metadata": {
+    "workerId": "worker-assess:maintainability-0001",
+    "taskId": "assess:maintainability",
+    "dispatchId": "dispatch-20261017T150614Z-0011",
+    "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:maintainability-0001",
+    "sandboxProfileId": "readonly"
+  }
+}

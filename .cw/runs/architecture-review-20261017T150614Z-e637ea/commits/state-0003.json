@@ -1,0 +1,20 @@
+{
+  "commit": {
+    "id": "state-0003",
+    "createdAt": "2026-10-17T15:27:31.633Z",
+    "reason": "concurrent-round:12-tasks",
+    "loopStage": "act",
+    "statePath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/state.json",
+    "reportPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/report.md",
+    "snapshotPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/commits/state-0003.json",
+    "gitHead": "d445fb42b20bc1fd85ec68108898dfd614f146c8",
+    "verifierGated": false,
+    "checkpoint": true,
+    "evidence": [],
+    "metadata": {
+      "verifierGated": false,
+      "checkpoint": true
+    },
+    "stateNodeId": "architecture-review-20261017T150614Z-e637ea:checkpoint:state-0003"
+  }
+}

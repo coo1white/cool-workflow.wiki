@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "architecture-review-20261017T150614Z-e637ea:worker:worker-map:web-client-0001:failure:1",
+  "kind": "error",
+  "status": "failed",
+  "loopStage": "adjust",
+  "createdAt": "2026-10-17T15:38:10.541Z",
+  "updatedAt": "2026-10-17T15:38:10.542Z",
+  "inputs": {
+    "workerId": "worker-map:web-client-0001",
+    "taskId": "map:web-client",
+    "dispatchId": "dispatch-20261017T150614Z-0002"
+  },
+  "outputs": {},
+  "artifacts": [],
+  "evidence": [],
+  "errors": [
+    {
+      "code": "agent-delegation-parked",
+      "message": "agent hop refused: map:web-client: refused (delegation-failed) — agent process failed to spawn: batch delegate failed: spawnSync /home/nick/.nvm/versions/node/v24.21.0/bin/node ETIMEDOUT (attempt 3/3)",
+      "at": "2026-10-17T15:38:10.541Z",
+      "retryable": false,
+      "nodeId": "architecture-review-20261017T150614Z-e637ea:worker:worker-map:web-client-0001:failure:1"
+    }
+  ],
+  "parents": [
+    "architecture-review-20261017T150614Z-e637ea:task:map:web-client"
+  ],
+  "children": [],
+  "contractId": "cw.pipeline.default",
+  "metadata": {
+    "workerId": "worker-map:web-client-0001",
+    "taskId": "map:web-client",
+    "dispatchId": "dispatch-20261017T150614Z-0002",
+    "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:web-client-0001",
+    "sandboxProfileId": "readonly"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "architecture-review-20261017T150614Z-e637ea:task:assess:data-correctness",
+  "kind": "task",
+  "status": "running",
+  "loopStage": "act",
+  "createdAt": "2026-10-17T15:06:14.716Z",
+  "updatedAt": "2026-10-17T15:38:10.877Z",
+  "inputs": {},
+  "outputs": {},
+  "artifacts": [
+    {
+      "id": "task",
+      "kind": "markdown",
+      "path": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/tasks/assess:data-correctness.md"
+    }
+  ],
+  "evidence": [],
+  "errors": [],
+  "parents": [
+    "architecture-review-20261017T150614Z-e637ea:input"
+  ],
+  "children": [
+    "architecture-review-20261017T150614Z-e637ea:worker:worker-assess:data-correctness-0001:failure:1"
+  ],
+  "contractId": "cw.pipeline.default",
+  "metadata": {
+    "workflowId": "architecture-review",
+    "appId": "architecture-review",
+    "appVersion": "0.3.2",
+    "taskId": "assess:data-correctness",
+    "phase": "Assess",
+    "taskKind": "agent",
+    "requiresEvidence": false,
+    "sandboxProfileId": "readonly"
+  }
+}

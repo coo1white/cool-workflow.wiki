@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "runId": "architecture-review-20261017T150614Z-e637ea",
+  "workers": [
+    {
+      "id": "worker-map:server-api-0001",
+      "taskId": "map:server-api",
+      "dispatchId": "dispatch-20261017T150614Z-0001",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:server-api-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:server-api-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:server-api-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0001"
+      ]
+    },
+    {
+      "id": "worker-map:web-client-0001",
+      "taskId": "map:web-client",
+      "dispatchId": "dispatch-20261017T150614Z-0002",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:web-client-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:web-client-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:web-client-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0002"
+      ]
+    },
+    {
+      "id": "worker-map:db-security-0001",
+      "taskId": "map:db-security",
+      "dispatchId": "dispatch-20261017T150614Z-0003",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:db-security-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:db-security-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:db-security-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0003"
+      ]
+    },
+    {
+      "id": "worker-map:deploy-config-0001",
+      "taskId": "map:deploy-config",
+      "dispatchId": "dispatch-20261017T150614Z-0004",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:deploy-config-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:deploy-config-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:deploy-config-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0004"
+      ]
+    },
+    {
+      "id": "worker-map:jobs-operators-0001",
+      "taskId": "map:jobs-operators",
+      "dispatchId": "dispatch-20261017T150614Z-0005",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:jobs-operators-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:jobs-operators-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:jobs-operators-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0005"
+      ]
+    },
+    {
+      "id": "worker-map:transport-core-0001",
+      "taskId": "map:transport-core",
+      "dispatchId": "dispatch-20261017T150614Z-0006",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:transport-core-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:transport-core-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:transport-core-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0006"
+      ]
+    },
+    {
+      "id": "worker-assess:security-0001",
+      "taskId": "assess:security",
+      "dispatchId": "dispatch-20261017T150614Z-0007",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:security-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:security-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:security-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0007"
+      ]
+    },
+    {
+      "id": "worker-assess:data-correctness-0001",
+      "taskId": "assess:data-correctness",
+      "dispatchId": "dispatch-20261017T150614Z-0008",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:data-correctness-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:data-correctness-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:data-correctness-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0008"
+      ]
+    },
+    {
+      "id": "worker-assess:failure-modes-0001",
+      "taskId": "assess:failure-modes",
+      "dispatchId": "dispatch-20261017T150614Z-0009",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:failure-modes-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:failure-modes-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:failure-modes-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0009"
+      ]
+    },
+    {
+      "id": "worker-assess:scale-ops-0001",
+      "taskId": "assess:scale-ops",
+      "dispatchId": "dispatch-20261017T150614Z-0010",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:scale-ops-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:scale-ops-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:scale-ops-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0010"
+      ]
+    },
+    {
+      "id": "worker-assess:maintainability-0001",
+      "taskId": "assess:maintainability",
+      "dispatchId": "dispatch-20261017T150614Z-0011",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:maintainability-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:maintainability-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:maintainability-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0011"
+      ]
+    },
+    {
+      "id": "worker-assess:domain-0001",
+      "taskId": "assess:domain",
+      "dispatchId": "dispatch-20261017T150614Z-0012",
+      "status": "failed",
+      "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:domain-0001",
+      "manifestPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:domain-0001/manifest.json",
+      "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-assess:domain-0001/result.md",
+      "sandboxProfileId": "readonly",
+      "backendId": "agent",
+      "feedbackIds": [
+        "feedback-unknown-0012"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "runId": "architecture-review-20261017T150614Z-e637ea",
+  "generatedAt": "2026-10-17T15:38:11.182Z",
+  "eventCount": 36,
+  "integrity": {
+    "present": true,
+    "verified": true,
+    "eventCount": 36,
+    "chained": 36,
+    "unchained": 0,
+    "corruptLines": 0,
+    "checks": []
+  },
+  "eventLogPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/audit/events.jsonl",
+  "indexPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/audit/index.json",
+  "summaryPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/audit/summary.json",
+  "byKind": {
+    "worker.sandbox-profile": 12,
+    "worker.backend": 12,
+    "worker.failure": 12
+  },
+  "byDecision": {
+    "recorded": 24,
+    "failed": 12
+  },
+  "bySource": {
+    "runtime-derived": 36
+  },
+  "bySandboxProfile": {
+    "readonly": 36
+  },
+  "workers": [
+    {
+      "workerId": "worker-assess:data-correctness-0001",
+      "taskId": "assess:data-correctness",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0008"
+      ]
+    },
+    {
+      "workerId": "worker-assess:domain-0001",
+      "taskId": "assess:domain",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0012"
+      ]
+    },
+    {
+      "workerId": "worker-assess:failure-modes-0001",
+      "taskId": "assess:failure-modes",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0009"
+      ]
+    },
+    {
+      "workerId": "worker-assess:maintainability-0001",
+      "taskId": "assess:maintainability",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0011"
+      ]
+    },
+    {
+      "workerId": "worker-assess:scale-ops-0001",
+      "taskId": "assess:scale-ops",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0010"
+      ]
+    },
+    {
+      "workerId": "worker-assess:security-0001",
+      "taskId": "assess:security",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0007"
+      ]
+    },
+    {
+      "workerId": "worker-map:db-security-0001",
+      "taskId": "map:db-security",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0003"
+      ]
+    },
+    {
+      "workerId": "worker-map:deploy-config-0001",
+      "taskId": "map:deploy-config",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0004"
+      ]
+    },
+    {
+      "workerId": "worker-map:jobs-operators-0001",
+      "taskId": "map:jobs-operators",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0005"
+      ]
+    },
+    {
+      "workerId": "worker-map:server-api-0001",
+      "taskId": "map:server-api",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0001"
+      ]
+    },
+    {
+      "workerId": "worker-map:transport-core-0001",
+      "taskId": "map:transport-core",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0006"
+      ]
+    },
+    {
+      "workerId": "worker-map:web-client-0001",
+      "taskId": "map:web-client",
+      "sandboxProfileId": "readonly",
+      "decisions": {
+        "recorded": 2,
+        "failed": 1
+      },
+      "denied": 0,
+      "feedbackIds": [
+        "feedback-unknown-0002"
+      ]
+    }
+  ],
+  "candidates": [],
+  "commits": [
+    {
+      "commitId": "state-0001",
+      "verifierGated": false,
+      "evidenceCount": 0
+    },
+    {
+      "commitId": "state-0002",
+      "verifierGated": false,
+      "evidenceCount": 0
+    },
+    {
+      "commitId": "state-0003",
+      "verifierGated": false,
+      "evidenceCount": 0
+    },
+    {
+      "commitId": "state-0004",
+      "verifierGated": false,
+      "evidenceCount": 0
+    }
+  ],
+  "multiAgent": {
+    "runs": 0,
+    "roles": 0,
+    "groups": 0,
+    "memberships": 0,
+    "fanouts": 0,
+    "fanins": 0,
+    "events": 0
+  },
+  "blackboard": {
+    "boards": 0,
+    "topics": 0,
+    "messages": 0,
+    "contexts": 0,
+    "artifacts": 0,
+    "snapshots": 0,
+    "decisions": 0,
+    "events": 0
+  },
+  "topologies": {
+    "runs": 0,
+    "events": 0
+  },
+  "multiAgentTrust": {
+    "rolePolicies": 0,
+    "permissionDecisions": 0,
+    "blackboardWrites": 0,
+    "messageProvenance": 0,
+    "judgeRationales": 0,
+    "panelDecisions": 0,
+    "policyViolations": 0
+  }
+}

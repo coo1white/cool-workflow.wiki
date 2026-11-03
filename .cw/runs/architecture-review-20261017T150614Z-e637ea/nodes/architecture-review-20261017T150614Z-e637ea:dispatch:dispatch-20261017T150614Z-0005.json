@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "architecture-review-20261017T150614Z-e637ea:dispatch:dispatch-20261017T150614Z-0005",
+  "kind": "dispatch",
+  "status": "running",
+  "loopStage": "act",
+  "createdAt": "2026-10-17T15:06:14.758Z",
+  "updatedAt": "2026-10-17T15:06:14.758Z",
+  "inputs": {
+    "taskIds": [
+      "map:jobs-operators"
+    ],
+    "phase": "Map",
+    "sandboxProfileId": "default"
+  },
+  "outputs": {
+    "dispatchId": "dispatch-20261017T150614Z-0005",
+    "sandboxProfileId": "default"
+  },
+  "artifacts": [
+    {
+      "id": "dispatch",
+      "kind": "json",
+      "path": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/dispatches/dispatch-20261017T150614Z-0005.json"
+    }
+  ],
+  "evidence": [],
+  "errors": [],
+  "parents": [
+    "architecture-review-20261017T150614Z-e637ea:task:map:jobs-operators"
+  ],
+  "children": [],
+  "contractId": "cw.pipeline.default",
+  "metadata": {
+    "sandboxProfileId": "default",
+    "sandboxPolicy": {
+      "schemaVersion": 1,
+      "id": "readonly",
+      "title": "Readonly Workspace",
+      "description": "Workers may read the workspace and write only worker-local output paths accepted by CW.",
+      "readPaths": [
+        "/home/nick/cool-workflow.wiki",
+        "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:jobs-operators-0001"
+      ],
+      "writePaths": [],
+      "workerOutput": {
+        "result": true,
+        "artifacts": true,
+        "logs": true
+      },
+      "execute": {
+        "mode": "any"
+      },
+      "network": {
+        "mode": "none"
+      },
+      "env": {
+        "inherit": false,
+        "expose": []
+      },
+      "enforcement": {
+        "enforcedByCW": [
+          "profile validation",
+          "path normalization",
+          "worker result acceptance against sandbox write policy",
+          "durable ErrorFeedback for denied worker output"
+        ],
+        "hostRequired": [
+          "OS-level read isolation",
+          "OS-level write isolation before result acceptance",
+          "process execution restrictions",
+          "network restrictions",
+          "environment variable filtering"
+        ]
+      },
+      "hostInstructions": [
+        "Deny network access unless the operator explicitly layers a site policy over this profile.",
+        "Mount or expose the workspace read-only when the agent host supports it."
+      ],
+      "resolvedAt": "2026-10-17T15:06:14.757Z",
+      "metadata": {
+        "cwd": "/home/nick/cool-workflow.wiki",
+        "runDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea",
+        "workerDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:jobs-operators-0001",
+        "inputPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:jobs-operators-0001/input.md",
+        "resultPath": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:jobs-operators-0001/result.md",
+        "artifactsDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:jobs-operators-0001/artifacts",
+        "logsDir": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/workers/worker-map:jobs-operators-0001/logs"
+      }
+    }
+  }
+}

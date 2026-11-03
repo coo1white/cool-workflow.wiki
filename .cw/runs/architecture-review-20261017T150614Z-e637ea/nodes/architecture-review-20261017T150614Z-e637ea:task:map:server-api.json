@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "architecture-review-20261017T150614Z-e637ea:task:map:server-api",
+  "kind": "task",
+  "status": "running",
+  "loopStage": "act",
+  "createdAt": "2026-10-17T15:06:14.715Z",
+  "updatedAt": "2026-10-17T15:38:10.321Z",
+  "inputs": {},
+  "outputs": {},
+  "artifacts": [
+    {
+      "id": "task",
+      "kind": "markdown",
+      "path": "/home/nick/cool-workflow.wiki/.cw/runs/architecture-review-20261017T150614Z-e637ea/tasks/map:server-api.md"
+    }
+  ],
+  "evidence": [],
+  "errors": [],
+  "parents": [
+    "architecture-review-20261017T150614Z-e637ea:input"
+  ],
+  "children": [
+    "architecture-review-20261017T150614Z-e637ea:worker:worker-map:server-api-0001:failure:1"
+  ],
+  "contractId": "cw.pipeline.default",
+  "metadata": {
+    "workflowId": "architecture-review",
+    "appId": "architecture-review",
+    "appVersion": "0.3.2",
+    "taskId": "map:server-api",
+    "phase": "Map",
+    "taskKind": "agent",
+    "requiresEvidence": false,
+    "sandboxProfileId": "readonly"
+  }
+}
