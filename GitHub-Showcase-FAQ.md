@@ -1,4 +1,5 @@
-# GitHub Showcase: FAQ
+# GitHub Showcase FAQ
 
-This page moved; the live page is
-[FAQ](FAQ.md).
+This was an early copy of the FAQ page; there is one copy now. See [FAQ](FAQ.md).
+
+The old text of this page is kept in its history.

@@ -1,121 +1,136 @@
-# Run Registry / Control Plane (v0.1.28)
+# Run Registry / Control Plane
 
-> A derived, rebuildable, fingerprinted userland index over MANY runs across MANY repos: search, resume, queue, archive, cross-repo history, and failed-run rerun — while each per-run `state.json` stays the single source of truth. Append-only history; fail closed on stale or missing source. Shipped in v0.1.28. Repo doc: `docs/run-registry-control-plane.7.md`.
+*How CW keeps an index of your runs across many repos, so you can find,
+resume, queue, put away, and rerun them. To move one run to another
+machine, see [Recovery And Restore](Recovery-And-Restore.md).*
 
-Before v0.1.28 a run lived only under its repo's `.cw/runs/<id>/` and was loaded from the current directory (`loadRunFromCwd`); there was no cross-repo index and no unified lifecycle management. v0.1.28 adds search, resume, archive, a durable queue, cross-repo history, and failed-run rerun — without changing the run-state schema and without taking ownership of source truth.
-
-The design mantra for this layer:
+Each run lives in its own repo, under `.cw/runs/<run-id>/state.json`. That
+file is the **only truth** about the run. The run registry is an index
+**worked out from** those files: it can be deleted and made again from them
+at any time, and it never says more than the `state.json` files say.
 
 ```text
 state.json is the only truth.
-The registry is a derived cache.
-Delete it, rebuild it from source.
-Classify lifecycle, never invent it.
-Append history; never overwrite the past.
-Fail closed on stale or missing.
+The registry is a cache worked out from it.
+Delete it, and make it again from the source.
+Never make up a run's status; work it out.
+Add to history; never write over the past.
+Fail closed when the source is stale or gone.
 ```
 
-## The Borrowed Idea: A Rebuildable Index Over Source-of-Truth Files
+## Where the files are
 
-The registry is MECHANISM: a rebuildable cache over runs. POLICY — retention windows, queue ordering, and archive thresholds — is configurable and kept out of the index (`RunRegistryPolicy`, explicit flags). The index can be deleted and rebuilt from source at any time; it never holds authority a `state.json` does not.
-
-State is plain files, readable and diffable:
+All of them are plain JSON you can open and compare:
 
 ```text
-<repo>/.cw/runs/<id>/state.json     source of truth (unchanged, never owned here)
-<repo>/.cw/registry/index.json      per-repo derived index (rebuildable)
-<repo>/.cw/registry/archive.json    archive overlay (mark; never deletes source)
-<repo>/.cw/registry/provenance.json rerun provenance links (derived metadata)
+<repo>/.cw/runs/<run-id>/state.json   the run itself: the truth
+<repo>/.cw/registry/index.json        index of this repo's runs (can be made again)
+<repo>/.cw/registry/archive.json      which runs are put away (a mark; nothing is deleted)
+<repo>/.cw/registry/provenance.json   which run is a rerun of which
 
-$CW_HOME/registry/repos.json        registered repo roots (explicit discovery set)
-$CW_HOME/registry/index.json        cross-repo derived index (rebuildable)
-$CW_HOME/registry/queue.json        durable run queue (plain, ordered)
+$CW_HOME/registry/repos.json          the repos CW knows about
+$CW_HOME/registry/index.json          index across all of those repos
+$CW_HOME/registry/queue.json          the run queue
 ```
 
-The home registry root resolves from `CW_HOME`, then `XDG_STATE_HOME/cool-workflow`, then `~/.local/state/cool-workflow`. A repo is registered into `repos.json` when it is refreshed (or when a queue entry names it). Reads never write: a search or show computes the repo set as the union of the registered repos and the current repo in memory, so reading the index never mutates discovery state.
+`$CW_HOME` is `CW_HOME` if set, else `$XDG_STATE_HOME/cool-workflow`, else
+`~/.local/state/cool-workflow`. A repo is added to `repos.json` when you
+refresh its index. Reading never writes: a search works out the repo list in
+memory.
 
-## 1. state.json Is the Only Truth; the Registry Is Derived
+## Build and check the index
 
-The per-run `.cw/runs/<id>/state.json` is the SINGLE source of truth. The registry is a DERIVED userland index, never a replacement for source records. There is no hidden database and no daemon required to read state. The registry, archive overlay, provenance overlay, queue, and home discovery set are all derived files that can be deleted and rebuilt from source at any time.
+```bash
+cw registry refresh            # make the index again from the state.json files
+cw registry show               # read it: valid, stale, or absent
+cw registry show --scope home  # the index across every known repo
+```
 
-## 2. Every Read Re-Derives From Source
+`registry show` works out each run's fingerprint again and compares it with
+the saved index. If a run changed, the index is `stale` and that run is
+named. If a run's files are gone, it is named as missing and is **not** shown
+as a live run; the next step it gives is `registry refresh`.
 
-A `RunRecord` is derived per run and carries `schemaVersion`, `runId`, `appId`, `appVersion`, `workflowId`, `title`, `repo` (the owning repo root), `runDir`, `statePath`, `createdAt`, `updatedAt`, `loopStage`, a `lifecycle` and a `derivedLifecycle`, an `archived` flag with `archivedAt`/`archiveReason`, task counts, `commitCount`, `verifierGatedCommitCount`, `openFeedbackCount`, a bounded `inputsDigest` for free-text search, a deterministic `sourceFingerprint`, a per-record `freshness` (`valid`, `stale`, or `missing`), and optional `provenance`.
+## What state a run is in
 
-A `RunRegistryIndex` aggregates records for a scope (`repo` or `home`) with its own `sourceFingerprint`, the covered `repos`, the `queue`, and lifecycle `counts`. A `RunRegistryReport` wraps the index with explicit freshness (`valid`, `stale`, or `absent`) plus the `staleRuns` and `missingRuns` lists and a `nextAction`. Every read re-derives records from source; the persisted index is only compared against, never trusted as the live status.
-
-## 3. Lifecycle Is Classified, Never Invented
-
-Lifecycle is CLASSIFIED from existing state. `deriveLifecycle` applies the following rules to a run's source state — first match wins:
+A run's state is worked out from its `state.json` by fixed rules (the first
+one that matches wins):
 
 ```text
-1. running tasks > 0                              -> running
-2. open feedback > 0                              -> blocked   (failures under correction)
-3. failed tasks > 0                               -> failed
-4. tasks > 0 and all tasks completed              -> completed
-5. verifier-gated commits > 0 and nothing pending -> completed (commit-only runs)
-6. completed tasks > 0                            -> running   (mid-flight)
-7. otherwise                                      -> queued
+1. a task is running                        -> running
+2. there is open feedback (a failure)       -> blocked
+3. a task failed                            -> failed
+4. every task is completed                  -> completed
+5. there are verifier-gated commits, and
+   nothing is waiting                       -> completed
+6. some tasks are completed                 -> running
+7. anything else                            -> queued
 ```
 
-`archived` is an OVERLAY disposition applied on top of this. The surfaced `lifecycle` becomes `archived`, but `derivedLifecycle` preserves the source-derived state so search and history can still match the underlying run. The classifier never reads the cache; it reads source `state.json`.
+`archived` is a mark put on top. The run shows as `archived`, but its
+worked-out state is kept, so search and history still find it.
 
-## 4. Append-Only History: Resume, Rerun, Archive
+## Find, resume, put away, rerun
 
-History is append-only. Resume continues a run, rerun creates a NEW linked run, and archive marks rather than deletes.
-
-- **Search** — `run search` queries by `--app`, `--status`, time range (`--since`, `--until`), `--repo`, and free-text (`--text`, matched over runId, app, workflow, title, repo, lifecycle, loop stage, and a bounded digest of run inputs). Results are deterministic (ordered by `createdAt`, then `runId`) and paginated (`--limit`, `--offset`). Search is cross-repo by default (`--scope home`); use `--scope repo` to restrict to the current repo. Archived runs are included by default and can be excluded with `--include-archived false`.
-- **Resume** — `run resume <run-id>` resolves a run by id across the registry — not just the cwd — loads its durable state, and returns the next runnable tasks and next actions for the host to execute. By default resume is read-only over source: it does not change `state.json` and does not un-archive a run; the default payload and next actions stay byte-identical. The opt-in `run resume <run-id> --drive` (or `--once` for one step) hands the found run to the agent-delegation drive loop, which DOES advance durable state (an unconfigured agent fails closed, `drive.status: "blocked"`). Continuing through the drive with `--incremental` reuses the cached result of every step whose inputs are unchanged (keyed by prompt + run inputs + delegation config + upstream-result digests), so a re-run replays the unchanged prefix and only the first changed task and everything downstream of it run live.
-- **Archive** — `run archive <run-id>` writes an overlay mark to the owning repo's `registry/archive.json`; the run's `state.json` is never moved or deleted, and the run stays searchable (its `derivedLifecycle` is preserved). `--unarchive` clears the mark. Retention is POLICY: `run archive --older-than-days N [--state completed --state failed]` archives eligible runs older than the window. The default policy archives nothing (`archiveOlderThanDays = 0`) until a window is given.
-- **Rerun** — `run rerun <run-id>` re-runs a failed run as a NEW run: it reuses the original inputs and app, lands the new run beside the original (same repo), and records a provenance link (`rerunOf`, `rerunOfRepo`, `originRunId`, `generation`, `reason`) in the repo's `registry/provenance.json`. The original failed run is PRESERVED for audit — the past is never overwritten. Rerunning a rerun increments `generation` and keeps `originRunId` pinned to the chain root.
-- **History** — `history` reads a unified timeline of runs across all registered repos (newest first), each entry carrying its repo, lifecycle, loop stage, timestamps, freshness, and provenance back to its `.cw/runs/<id>/`. Filter with `--app` and `--status`; paginate with `--limit` and `--offset`.
-
-## 5. The Queue Records Order; the Host Executes
-
-`queue add` appends a durable entry to `$CW_HOME/registry/queue.json` with an explicit `--priority` (lower drains first; ties break by enqueue time, then id). `queue list` prints the queue in policy order; `queue show <id>` shows one entry. `queue drain [--limit N]` marks the next ready entries drained and returns them — CW records order and readiness; the HOST still executes the workers. Nothing in the queue spawns work on its own.
-
-## 6. Fail Closed on Stale or Missing
-
-`registry show` recomputes the current source fingerprint for every run and compares it to the persisted index. If a run's source changed, the report status is `stale` and the run is named in `staleRuns`. If a persisted run's source is gone, the run is named in `missingRuns`, it is NOT fabricated into the current records, and the next action is `registry refresh`. `run show` of a run whose source is missing returns `found: false` with `freshness: missing` and only the last-known persisted record, clearly flagged — never as a live status. An unreadable or unsupported run state is treated as missing, never as success.
-
-## 7. One Selection, Two Surfaces
-
-Every command is declared once in the v0.1.28 capability registry (`src/core/capability-data.ts`) and rendered on both surfaces, so `cw <cmd> --json` is schema-identical to the matching `cw_<tool>` result and the pair passes `npm run parity:check`:
-
-```text
-node scripts/cw.js registry refresh [--scope repo|home] [--json]
-node scripts/cw.js registry show [--scope repo|home] [--json]
-node scripts/cw.js run search [--app ID] [--status STATE] [--text Q] [--repo PATH] [--since ISO] [--until ISO] [--limit N] [--offset N] [--scope repo|home] [--json]
-node scripts/cw.js run list [--scope repo|home] [--json]
-node scripts/cw.js run show <run-id> [--scope repo|home] [--json]
-node scripts/cw.js run resume <run-id> [--limit N] [--json]
-node scripts/cw.js run archive <run-id> [--reason TEXT] [--unarchive]
-node scripts/cw.js run archive --older-than-days N [--state completed --state failed]
-node scripts/cw.js run rerun <run-id> [--reason TEXT]
-node scripts/cw.js queue add [--app ID|--workflow ID|--runId ID] [--repo PATH] [--priority N] [--note TEXT]
-node scripts/cw.js queue list [--status STATE] [--repo PATH] [--json]
-node scripts/cw.js queue show <queue-id>
-node scripts/cw.js queue drain [--limit N] [--repo PATH]
-node scripts/cw.js history [--app ID] [--status STATE] [--limit N] [--offset N] [--scope repo|home] [--json]
+```bash
+cw run list                                # every run CW knows about
+cw run search --text "auth" --status completed
+cw run show <run-id>                       # one run, found by id across repos
+cw run resume <run-id>                     # read only: what is the next step?
+cw run resume <run-id> --drive             # go on: give the next steps to your agent
+cw run archive <run-id> --reason "done"    # put it away (add --unarchive to undo)
+cw run archive --older-than-days 30 --state completed
+cw run rerun <run-id> --reason "agent fixed"
+cw history --limit 20                      # all repos, newest first
 ```
 
-The MCP tools mirror the CLI one-for-one: `cw_registry_refresh`, `cw_registry_show`, `cw_run_search`, `cw_run_list`, `cw_run_show`, `cw_run_resume`, `cw_run_archive`, `cw_run_rerun`, `cw_queue_add`, `cw_queue_list`, `cw_queue_drain`, `cw_queue_show`, and `cw_history`. Read commands print terse human panels by default (lifecycle, freshness, counts, and next action) and full machine output under `--json` or `--format json`.
+- **Search** looks by app, state, time (`--since`, `--until`), repo, and
+  text. It goes across all known repos by default (`--scope home`); use
+  `--scope repo` for this repo only. The order is fixed, and `--limit` and
+  `--offset` page through it.
+- **Resume** finds the run by id from any folder. Without `--drive` it
+  changes nothing. With `--drive` (or `--once` for one step) the agent
+  drive loop goes on with it; add `--incremental` to use the saved result
+  of every step whose inputs did not change.
+- **Archive** only puts a mark in `archive.json`. The run's files are never
+  moved or deleted, and it can still be found.
+- **Rerun** makes a **new** run with the same app and inputs, next to the
+  old one, and records the link (`rerunOf`, `generation`). The failed run is
+  kept for the audit.
 
-## 8. Backward Compatible by Construction
+## The queue
 
-Pre-0.1.28 single-repo runs and existing `.cw/runs/` layouts keep working with an empty, rebuildable registry: `registry show` reports `absent` until the first `registry refresh`, and every pre-0.1.28 CLI command and MCP tool is unchanged. No run-state schema change ships in v0.1.28; newer unsupported run-state schemas still fail closed.
+```bash
+cw queue add --app architecture-review --repo . --priority 1
+cw queue list
+cw queue drain --limit 1
+```
 
-## Why It Matters
+The queue keeps order: a lower `--priority` goes first, then the older
+entry. `queue drain` marks the next entries as handed out and gives them
+back. CW records the order; **your host runs the work**. Nothing in the
+queue starts work by itself.
 
-The registry is the control plane that turns isolated per-run state into an operable fleet: you can find any run across any registered repo, continue it, queue more work, retire the old, and rerun the failed — without the index ever becoming the authority a `state.json` is. Because every read re-derives from source and fails closed on drift, the control plane is trustworthy precisely because it is disposable. It composes cleanly with the rest of CW: [[CLI MCP Parity]] guarantees both surfaces render one data source, and [[Execution Backends]] keep the result/evidence envelope backend-independent, so the registry stays agnostic to *who* executed a run.
+`cw sched` puts rules on top of the queue: how many runs may be out at one
+time, how many tries each gets, a wait between tries that gets longer each
+time, and a `parked` state after the last try (`cw sched reset <id>` is the
+only way back). Its rules are kept in `$CW_HOME/registry/scheduling-policy.json`.
+`cw sched` is a frozen part of CW: it gets fixes only. Full rules:
+`cw man control-plane-scheduling`.
 
-## See Also
+## The same from MCP
 
-- [[CLI MCP Parity]]
-- [[Execution Backends]]
-- [[Architecture Principles]]
-- [[Runtime Contract]]
-- [[CLI and MCP Surface]]
-- [[Multi-Agent Topologies]]
-- [[Home]]
-- Repo doc: `plugins/cool-workflow/docs/run-registry-control-plane.7.md`
+Every command here is in the capability registry one time, so
+`cw <command> --json` and its MCP tool give the same JSON: `cw_registry_refresh`,
+`cw_registry_show`, `cw_run_search`, `cw_run_list`, `cw_run_show`,
+`cw_run_resume`, `cw_run_archive`, `cw_run_rerun`, `cw_queue_add`,
+`cw_queue_list`, `cw_queue_drain`, `cw_queue_show`, and `cw_history`. See
+[MCP And Manifests](MCP-And-Manifests.md).
+
+Full rules: `cw man run-registry-control-plane`.
+
+## Related Pages
+
+- [Recovery And Restore](Recovery-And-Restore.md)
+- [Architecture Principles](Architecture-Principles.md)
+- [Commands or API](Commands-or-API.md)

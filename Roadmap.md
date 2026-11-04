@@ -1,109 +1,92 @@
 # Roadmap
 
-Reconciled with the current **v0.2.6** code surface (published to npm); an updated pass on 2026-08-25 checked the status marks below against the current code, without rewriting the version-by-version history.
+*Where CW is now, what is being done next, and what was taken out. True to
+the released 0.3.3. For the full story of each release, see the
+[GitHub Releases](https://github.com/coo1white/cool-workflow/releases).*
 
-## Workflow Orchestration — Tracks 1–3 (v0.1.77, all reviewer-gated) 🆕
+## Where CW is now (0.3.3)
 
-- **Track 1 — [[Telemetry Attestation and Tamper-Evidence]]**: ed25519-attested
-  usage + tamper-evident hash-chained ledger + opt-in fail-closed mode. The moat.
-- **Track 2 — [[Concurrent Failure Semantics]]**: concurrent `parallel()` batches
-  with collect-all + kill-on-timeout; 16-agent hang/crash/dirty acceptance proof.
-- **Track 3 — [[Boundary Contracts]]**: per-task schema validation, `tokenBudget`
-  enforcement, one-way boundary welded into the type layer. (Data-dependent
-  scheduling interpreter remains deferred.)
+CW is a small command-line tool and MCP server that gives the work to your
+own agent, checks what comes back, and keeps a record of the run that you
+can check again. Its three proof goals are done (see
+[the proof record](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/project/docs/audits/north-star-proof-2026-07-14.md)):
 
-## Working onboarding + distribution (v0.1.78) 🆕
+- **A — a resumable pipeline in under 5 minutes.** `cw -q "<question>"`
+  plans, runs, checks, and writes a report; `cw --resume --run <run-id>`
+  goes on after a stop.
+- **B — boring recovery.** A run can be exported, moved to another
+  machine, checked, and resumed; a part-done run is never shown as done.
+- **C — more than one vendor.** One manifest makes the plugin files for
+  Claude, Codex, Gemini, OpenCode, and a general `.agents` adapter, and the
+  MCP server is loaded by real clients.
 
-- `--agent-command builtin:claude` completes real-agent workers read-only; the
-  cross-directory quickstart crash fixed; declared input defaults stop `{{name}}`
-  leaks. Live dogfood proof committed.
-- **Published to npm** as `cool-workflow` (bins `cw` / `cool-workflow`, MCP server
-  bundled). `npx cool-workflow demo tamper` is the headline differentiator demo.
+## New in 0.3.3
 
-## Completed Foundation
+- `cw doctor --conformance` runs your agent one time on a small task and
+  checks that it keeps the agent contract, `cw-agent/1`.
+- `cw doctor` runs your agent's CLI with `--version`, to see that it truly
+  starts.
+- `CW_AGENT_IDLE_TIMEOUT_MS` (opt-in) stops an agent that has written
+  nothing for that long.
+- `CW_AGENT_SANDBOX=srt` (opt-in) runs each agent inside Anthropic's
+  sandbox runtime, `srt`.
+- An agent that goes past its time limit parks on the first try, not
+  after 3 tries.
+- Proxy and CA settings (`HTTPS_PROXY`, `NODE_EXTRA_CA_CERTS`, and the
+  others) now get to the agent, so an agent behind a proxy works.
+- `cw init` writes a new app to `./apps`, and `cw app list` shows the apps
+  in `./apps` next to the bundled ones.
+- `npx cool-workflow ...` and a local `npm i cool-workflow` work again.
 
-- StateNode and pipeline contract
-- Pipeline runner foundations
-- Error feedback loop
-- Worker isolation
-- Candidate scoring
-- Verifier-gated commits
-- Sandbox Profiles
-- Workflow App framework
+## What is next
 
-## End-to-End Runtime Layer
+- **0.4.0: a clean-up of the whole tree.** Shared test helpers, one folder
+  for the CLI command code, and the last parts of the removed multi-agent
+  family taken out. No output changes: every command, JSON shape, exit
+  code, `.cw/` file, MCP tool, and `CW_*` setting stays the same.
+- **Reach, not features.** CW can be put on any machine with npm and gives
+  a working first run; what it needs now is users, and their reports of
+  what is hard.
 
-- End-to-End Golden Path
-- Canonical Workflow Apps
-- Operator UX
-- MCP / App Surface completion
-- Release and migration discipline
-- Security / Trust Hardening
-- Dogfood One Real Repo release proof
+## Ideas on hold
 
-## First-Class Multi-Agent Runtime
+These are in the repo's
+[backlog](https://github.com/coo1white/cool-workflow/blob/main/plugins/cool-workflow/project/docs/BACKLOG.md),
+each with its reason. None is being worked on now:
 
-- Multi-Agent Runtime Core (v0.1.17)
-- Coordinator / Blackboard (v0.1.18)
-- Multi-Agent Topologies (v0.1.19)
-- Multi-Agent CLI + MCP Surface (v0.1.20)
-- Multi-Agent Operator UX (v0.1.21)
-- Multi-Agent Trust / Policy / Audit (v0.1.22)
-- Multi-Agent Eval & Replay Harness (v0.1.23)
+- a file lock that does not stop the MCP server while it waits;
+- one shape for `schedule`, `routine`, and `sched`;
+- running a workflow app's own `workflow.js` in a sandbox (today it runs in
+  the CW process, and the run record says so);
+- letting `cw` review this repo's own pull requests;
+- a smaller `state.json` for runs with very many workers;
+- a step that reads one agent's output to decide what to send out next
+  (the bounded `loop()` phase is the first step to this).
 
-## Hardening, Scale & Explainability
+## Frozen: fixes only
 
-- Robustness Hardening (v0.1.24)
-- State Explosion Management — derived summaries, compact graph views (v0.1.25)
-- Evidence Adoption Reasoning Chain — *why* adopted, fail-closed (v0.1.26)
+These parts are still there and still work, but they get fixes and
+deletions only; any growth needs the operator's yes in writing:
 
-## Platform & Control Plane
+- scheduling (`cw schedule`, `cw sched`),
+- the Workbench (`cw workbench`),
+- the telemetry demo, observability intake, and run reclamation code.
 
-- CLI ↔ MCP Parity — one capability registry, both surfaces, fail-closed (v0.1.27)
-- Run Registry / Control Plane — cross-repo search, resume, queue, archive,
-  history, failed-run rerun (v0.1.28)
-- Execution Backends — pluggable `node`/`bun`/`shell`/`container`/`remote`/`ci`
-  driver layer, identical evidence envelopes, fail-closed attestation (v0.1.29)
-- Cross-vendor distribution: single source-of-truth manifest generator with a
-  fail-closed drift gate (Claude/Codex/…)
+## Taken out
 
-## Agent-Driven Self-Evolution (v0.1.53) 🆕
+- **The multi-agent family** — in 0.3.1 (decided 2026-09-28): the
+  blackboard, the coordinator, topologies, candidates and their scoring,
+  eval, and team review (`cw approve`, `cw reject`, `cw comment`,
+  `cw handoff`, `cw review`), with their 75 MCP tools. It was about 12,800
+  lines that the core path did not use. Old run state with these fields
+  still loads; the fields are kept as data. To get agents working
+  together, give the work its shape with a [workflow app](Workflow-Apps.md),
+  and hand work between agents in two repos with `cw ledger`.
+- **Node.js 18 and 20** — 0.3.1 was the last release for them; CW now
+  needs Node.js 22.13 or newer.
 
-- **Capability Registry**: one declarative table — `BUILTIN_CAPABILITIES:
-  CapabilityDescriptor[]` — that both front doors read, so each row reaches the
-  CLI and MCP at once. 241 capabilities / 198 MCP tools as of the current code
-  (this count grows release to release), declared once and held in
-  lockstep by the fail-closed `parity:check` gate.
-- **Topology Registry**: `registerTopology(definition)` — custom topologies with
-  open `string` ids and data-driven `role.count` expansion. `materializedRoles()`
-  no longer hardcodes mapper/judge switch logic.
-- BSD discipline: mechanism (Map / pipe) separate from policy (entries).
-  Fail-closed on unknown ids.
+## Related Pages
 
-## Open Follow-Ups
-
-- **Data-dependent scheduling interpreter** (Track 3, deferred): Layer 2 reading a
-  previous agent's output to decide the next dispatch, behind the one-way boundary.
-  Partly addressed since: a bounded `loop(name, tasks, {maxRounds, until})` phase now lets a named PURE predicate read RECORDED round results (and attested-only usage) to decide whether to run another round, hard-capped at `maxRounds` — a bounded, replay-deterministic step toward data-dependent control. The full Layer-2 form (reading a previous agent's raw output to pick the NEXT dispatch) is still open.
-- **Distribution / GTM**: the code is now npm-installable with a working onboarding
-  and a headline demo — the current bottleneck is reach (users), not features.
-- Deeper persisted failure-node payloads.
-
-**Shipped since this list was written:** real container/remote/ci backend
-integrations (`docker`/`podman run`, remote/CI POST-and-poll) landed in v0.1.34,
-replacing the contract-conformant stub drivers with backends that really run —
-see [[Execution Backends]] and the repo doc `plugins/cool-workflow/docs/real-execution-backends.7.md`.
-
-## Known Boundary
-
-Sandbox policy enforcement remains split by design, now made explicit per
-execution backend:
-
-- CW validates, records, and reports policy; each backend declares per-dimension
-  `enforce` / `attest` / `unsupported` and **fails closed** when a required
-  dimension cannot be honored.
-- The agent host (or the delegated container/remote/ci runner) enforces
-  OS/process/network/environment controls.
-
-This boundary should stay explicit in docs, manifests, worker prompts, operator
-summaries, and backend attestations.
+- [Architecture Principles](Architecture-Principles.md)
+- [Origin Story](Origin-Story.md)
+- [Side Story](Side-Story.md)

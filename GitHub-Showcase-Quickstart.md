@@ -1,4 +1,5 @@
-# GitHub Showcase: Quickstart
+# GitHub Showcase Quickstart
 
-This page moved; the live page is
-[Quickstart](Quickstart.md).
+This was an early copy of the Quickstart page; there is one copy now. See [Quickstart](Quickstart.md).
+
+The old text of this page is kept in its history.

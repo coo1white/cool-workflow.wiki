@@ -1,4 +1,5 @@
-# GitHub Showcase: Operations
+# GitHub Showcase Operations
 
-This page moved; the live page is
-[Operations](Operations.md).
+This was an early copy of the Operations page; there is one copy now. See [Operations](Operations.md).
+
+The old text of this page is kept in its history.

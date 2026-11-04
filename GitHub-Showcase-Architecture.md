@@ -1,4 +1,5 @@
-# GitHub Showcase: Architecture
+# GitHub Showcase Architecture
 
-This page moved; the live page is
-[Architecture](Architecture.md).
+This was an early copy of the Architecture page; there is one copy now. See [Architecture](Architecture.md).
+
+The old text of this page is kept in its history.

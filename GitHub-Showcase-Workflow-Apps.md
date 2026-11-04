@@ -1,4 +1,5 @@
-# GitHub Showcase: Workflow Apps
+# GitHub Showcase Workflow Apps
 
-This page moved; the live page is
-[Workflow Apps](Workflow-Apps.md).
+This was an early copy of the Workflow Apps page; there is one copy now. See [Workflow Apps](Workflow-Apps.md).
+
+The old text of this page is kept in its history.

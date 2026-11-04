@@ -1,4 +1,5 @@
-# GitHub Showcase: Cool Workflow Wiki
+# GitHub Showcase Home
 
-This page moved; the live page is
-[Home](Home.md).
+This was an early copy of the Home page; there is one copy now. See [Home](Home.md).
+
+The old text of this page is kept in its history.
